@@ -182,6 +182,26 @@ label.btn{position:relative}
 .fgrid button span{font-size:17px;line-height:1.5}
 .fgrid button small{font-size:10.5px;color:var(--mu)}
 .fgrid button.on{border-color:var(--pri);background:rgba(100,181,246,.16)}
+
+#offline{position:sticky;top:0;z-index:60;background:#b45309;color:#fff;text-align:center;font-size:13px;font-weight:600;padding:7px 12px}
+.skel{height:84px;border-radius:16px;margin:10px 0;background:linear-gradient(90deg,var(--sf2) 25%,var(--ln) 50%,var(--sf2) 75%);background-size:200% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+#cv.drag{touch-action:none;cursor:grab}
+#nav em{font-style:normal}
+.seg{direction:ltr}
+select{width:100%}
+#ob{position:fixed;inset:0;z-index:100;background:rgba(5,8,13,.88);display:flex;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));overflow-y:auto}
+.ob-in{width:100%;max-width:420px;background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:24px;padding:26px 20px;text-align:center;margin:auto}
+.ob-ic{font-size:46px;margin-bottom:8px}
+.ob-in h2{margin:0 0 8px;font-size:21px}
+.ob-in p{color:var(--mu);line-height:1.7;margin:0 0 14px}
+.ob-dots{display:flex;gap:6px;justify-content:center;margin:12px 0 16px}
+.ob-dots i{width:8px;height:8px;border-radius:8px;background:var(--ln)}
+.ob-dots i.on{background:var(--pri2);width:22px}
+.ob-lang{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ob-lang button{padding:11px 6px;border-radius:12px;border:1px solid var(--ln);background:var(--sf2);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.ob-lang button.on{border-color:var(--pri2);background:rgba(59,130,246,.18)}
+.ob-in .btn{width:100%;margin-top:8px}
 [hidden]{display:none!important}
 </style>
 <script>
@@ -274,12 +294,13 @@ label.btn{position:relative}
 </script>
 </head>
 <body>
+<div id="offline" hidden></div>
 <main>
   <div class="top">
     <div class="logo" style="padding:0;overflow:hidden"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABgAGADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6jtoLjXLs3V0SlshwAP5D+prwz9or9ouDwq8/g/4e/Z7jVYsxXV9gPDZnuqDo8g75+VT1yeAv7XPxnbwraH4f+D7nydUliH2+5ibBs4mHCKe0jDnPVVOepGPjKQn7ynB7n1qWxXsyTVNT1nU9Vm1HVL6e9vbli01xPIXdie5JqEXF/bkPEw5PBBpCQw4J5oGdozn8alIv2rvcBLeMu3Pynn5eCfai3lmWXbEG3kYUBcsT7Vp+HND1TxHq0Wl6PbNcXch4UHAA7sx6AD1NdtqfiXSvh8n9h+Dre11HXQAL3V5YhLsk7pApGAB/e6mgPbSMbSfhz471OBZ4tIe1t3GRLeOsCgevzHP6Vuab4F8Nac7T+OvHNrbwxIQLfSj58xb05GAK5fVYfiFr8L6trFrr15G3/LWVXK/gPSuWljmiYrKjI+cFW4P60tEJ1JM9Uu/B3gHW7RV8CeOJm1EPhrXV1WFZFP8AdYcZrkdT0Xxx4E1q31B47zSriFt1vf28mVBHdZF4rlJ43RVO0eoAPNdP4L+Ieu+HGFozDUtIfi4067/eQyr3GD90+4xRcXtGfV37OH7R0Hiz7P4P+IZt4NVlxFbahtCQ3h6BHHRJD2x8rdsHg+73MFxod2Lm1Je2c4IP8j/Q1+dvj3w9pX2G08X+F3f+wtQYqYGPz2U3UxMfT0NfUH7I3xnbxTZr8PvGFz52qxQn7BcynJvIlHKMe8ijnPVlGeoObT7iTPjnVtQvdW1K51bUrmW5vLyZp7iWTlndjkk1WVgUHU59RWV/azMOLdiuKDqrbQvkMAKmxOpqKApOM4+ta3hTQr7xN4htdE00KZ7hsbn4WNRyzMewArll1NgADbPj3r1GK+Pgr4ULcLEINe8U5CP/ABwWS8HHoXOfwxQFmW9X1mDTpH8CfDeNnMxMGoap0luz0YA/wx/TrXsfwV+Fuk+HrRL68hjvdRc5eWRQ2w+ig9K8D+E0ttp14NUvZkgix80jdhXqh/aF0nSAbfTdHur1I/8AltI21W+lZyGj6ks2iS3SIKroB0I4rH1jwN4K1+QtqnhjTZnbrIYQCfxFeH/Dz9o7R7zVPI1yxewjmcBWD7gte4x+J9Nk0i3vorlGtp24nX7i88ZNSWcl4u+AngHV7Mpp9hHps4X5Hiz198186/Ev4A654Ztbq/gvLe6ghGQwONw/oa+n7n4ueA7WbyZ9biRvM8sZ9a0dZfS/EeiO9vLb31pOnJRgy4p3JsfC/wAL/FEOkas2ja1Es+g6iBb38LrwueBIvoynnNGv22o+B/HjRabeSxXemXCz2dynB28Mkg/D+taPxo+Hc/g3Ujex3X2mxuZCUZV5j56Gn+Mbs+J/hXo/iaIrNqejMNM1Lj5jEcmFz7dRmtE7hY8109lmDoUZJ5RhXBwgX6UxWH2wwORcLxkxrgtjsKftigsTLFOVnVtvl9cr6+3an2f2e6njS62w4B3TBsE8cZqyS/pGkyazr+m6fBLsOo3CwJDncVjJ5Oe3eui+L2pW2seP30zTAfsOlIum2uTnKRDaW/Egmp/gSVi8XX+pzItwNI0i6ubdpP4HUAK34ZNVfhboJ8Ra9LdXrYhZ/wB5KT3JyaiTAg0dIJNWtUvk3WEbgBC20PjuT6V9DaH4g+F+qaKvhyW40IzzLsFulkzEHH98d/eq+lfAKw8SXIuJNTkggA2pFEv8HYfWvYfBvwk8IeErYPZ2CtcIP9e6jf8AnWLbbLSPlnXPhJbXXn3+ganG9jHLtKht2Dnopr6V8HeFNSufhWmjX0YktTb7Ahbnp1+teQfH3xY/hwraadDDbeZKQiIuAAO/51d8I/tDQ6d8PRbXfmPdINgCjlifehBoeQeJvhv4ttNSmV4HCCZlVpG688Gu18JeDfin4M01Nc0PUoJrcDfJapNuVvUFfWvWfD1nqnxE8NWfiXRtTa3eJ23RPGJA/p+NcN4i+I3ibw+7+HfGmi29swJ8jUrQbdvpuA6+4oDYo+N/EuneM/Ac80i7bkRN50H8UUi9fwrzT4MSG8TxV4cxuTUtHkIU93jIcfoDV9pnu9UvLxYxGuoQPll4V2A6j61h/BK+/s/4p6UWGY55HtZFPcOpTH61cWB5/wD2fd9PKHr96nHTbs/MIQo9C2akXUrrIPkrkdOKfJqV4GOYwc+orYk9L8MW2m+BfhjLrt4kt1qnii1mtLZV/wBXbwg4Yn1YkdK534f6lJayw26nCNKGIHevQPAccfjH4G3FlfQbZfD16zxOq9Y5F6fnmvL/AAwPK1qOHOR5mM/jispMD7j+E+vwSQRxIeqDvXceI9S2aXNNGA8qxkxqDjLY4r5f+H3iFtK1Qw7zgcgZ7V1uv/Ehbm48hH2xH5S277vvUIq5m2ngG88eTWy+LNNhS8tpX2zRy5DqxyM44qpr37PNjYWl5KtxOYmz5YQZMXuB3r0bwV428OaVaoHuYppM4bMgHWu6u/EGj6xYGG0njZm7bgefSkByn7MMFpZeEbjTbFpnitJBEZHTaXYdTiuy+IPgfw94q05k1iwikbGQ+3n86h8EahawxG12IkoJzgYzVzxdrc9nBEtrEku5wr7m+6vrTGfPni34d2GiaU6WU2UtJDIiH+FSOgr59+H8DTfFHS40GCNRUgD2bNfSfxY1l0gu5GIC+Sc/0rwD4OW7jxjc+I51/wBC0aGW9ncnAzghVz6liKqO4jl2UBGwscmRj5B0pTtIAMRGBwAO9U77w5qWlapc6NqsMtpqFtI8U8Lkho3U4IIqiNOndyizOMc85PHrWl0RY93+Df2qT4YeLzY+UZBNEJEY4+UjkV5JpgKeJZgRtInPHpzWl8OvE+r+CJLx4I4byyu0EV1bTKSko6g57MOcGtP4nabp+ieMbS80lHhsdVsIb+JHfcULgbhnvg5rNoEzqtNjae6DRnD7OtZ3i7SNdj04NpttcXSuwDGNSTzT/CGpj7anztyoUkdq7zxYuqtpVtPoVw0dyn+sVO//ANapLR48nw5+I89p9uXw/qTRdinJH4VHZ3njPwjqETXqapYlWBHnKyq3tk8V6haeKfi3pwU2cvnxAHKGPBrf0rxb4g8U+Xp3ijw3bXqk7TkfKT78UhHb+A9dnv7ax1BSMyxq0ldjq05uXCs3y96yLCy0zSFt7O2tILWIRgiJBwvtWd4p1OS3t5XhlAUA5x16Uxnm3xuvbeSeLSIHLNcuIzt68nFZemeDJfDXhnxjFcXgOlHSx52eFWTcpA+tQ+D0Gq/FFLzU7kNbWJE0m7kYzgD6nNdL+0Lr8t7bL8MvCsS3Wra3co12sa5bDEeXEPcnk+gFVFaivY7/APa8+C8niuz/AOFgeDIN+rRRD+0LeFfmvIVHDqO8igYx1ZeOoGfjaeVjICgEci/KML94elfp7bT3Gh3ZtboF7ZzkEfzH9RXiH7RP7PUPilpfF/w/W2i1V8yXNgSEivD1LIeiSH34bvg8ndoGj4qZ5p25hAj7qucGu4+JudQ+GPgTWXRUmSKex65LIjkr+Vc++j65F4l/4Ry50e7i1TzvJNq6lJEc9ip6f4c10PxkVNE8OeF/BsMsdx/ZsUstzMhypkdzlQe+OmfaspaEowPA+qLHqSJM4TPHIr6F8IappoigR/nk4PAzu9q+UIXYOGQ4YHgiuw0LxXrOlvEVxIEbPPWsyj7bttP8OXVtEZYot55yOKoX+maVptyGtVQHsBzivnKw+LV6EWS4SVFzwqt0q/cfFtLtCrM8TqPwoHc9N8Sali4DmQhgpHB6DNcJ408X+TpkoQhnxt45rz/XPiJLdzOsG/BHzMfStf4faJfavc23iLW7K6m09ZMafp8MZefU5x92NEHJXPJboBmiwmzqfA2r6L8PdHl1Xxa0Mmp6iFngsEG6Zl/g38YUZ/GvZP2bfhfd2Wo3nxV8d26w63fl5bK2kHNlE38TekjLgAfwqcdScM+C/wACmstcb4i/E5obnXJJPtEGnlg8Nif4Sx6O6jAAHyqemTyPY7me41y7FragpbIckn+Z/oK2hG24Wuz/2Q==" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
     <div>
       <h1>Who —^? ক্যাপশন ল্যাব</h1>
-      <small>✨ Aesthetic captions &amp; photo studio</small>
+      <small data-i="app_sub"></small>
     </div>
     <div class="sp"></div>
     <div class="seg" id="th" data-v="auto" role="group" aria-label="থিম"><i class="thumb"></i><button type="button" data-th="light" aria-label="লাইট">☀️</button><button type="button" data-th="auto" aria-label="অটো">🌓</button><button type="button" data-th="dark" aria-label="ডার্ক">🌙</button></div>
@@ -289,11 +310,11 @@ label.btn{position:relative}
 </main>
 
 <nav id="nav">
-  <button data-t="caps" class="on"><span>✍️</span>Captions</button>
-  <button data-t="studio"><span>🎨</span>Studio</button>
-  <button data-t="ai"><span>🤖</span>AI</button>
-  <button data-t="tags"><span>#️⃣</span>Tags</button>
-  <button data-t="add"><span>➕</span>Mine</button>
+  <button data-t="caps" class="on"><span>✍️</span><em data-i="nav_caps"></em></button>
+  <button data-t="studio"><span>🎨</span><em data-i="nav_studio"></em></button>
+  <button data-t="ai"><span>🤖</span><em data-i="nav_ai"></em></button>
+  <button data-t="tags"><span>#️⃣</span><em data-i="nav_tags"></em></button>
+  <button data-t="add"><span>➕</span><em data-i="nav_me"></em></button>
 </nav>
 
 <div id="toast" hidden></div>
@@ -301,34 +322,62 @@ label.btn{position:relative}
 <script>
 (function(){
   const $ = id => document.getElementById(id);
+
+  const I18N = {"bn":{"nav_caps":"ক্যাপশন","nav_studio":"স্টুডিও","nav_ai":"AI","nav_tags":"ট্যাগ","nav_me":"আমার","app_sub":"✨ নান্দনিক ক্যাপশন ও ফটো স্টুডিও","offline":"📡 ইন্টারনেট নেই। AI আর লিংক খোলা বন্ধ থাকবে।","copy":"📋 কপি","share":"📤 শেয়ার","cancel":"বাতিল","retry":"🔄 আবার চেষ্টা","loading":"লোড হচ্ছে...","generating":"তৈরি হচ্ছে...","caps_hint":"💡 পছন্দের ক্যাপশন কপি করুন অথবা 'ছবিতে বসান' চেপে সরাসরি পোস্ট বানান!","cap_day":"☀️ আজকের ক্যাপশন","use_photo":"🎨 ছবিতে বসান","search_ph":"🔍 ক্যাপশন খুঁজুন (যেমন: আকাশ, সময়, নীরবতা)...","cat_all":"সব ✨","cat_mine":"আমার লেখা ⭐","cat_ai":"AI ✨","cat_silence":"নীরবতা 🕊️","cat_change":"পরিবর্তন ⏳","cat_sky":"আকাশ ও প্রকৃতি 🌥️","cat_reality":"বাস্তবতা 🖤","cat_alone":"একাকীত্ব 🌙","more_ai":"🔄 আরও AI ক্যাপশন","empty_cat":"😕 এই ক্যাটাগরিতে এখনো কিছু নেই।","lib_note":"ℹ️ তৈরি ক্যাপশনগুলো বাংলায়। AI আপনার বাছা ভাষায় লিখবে।","font_btn":"🔤 ফন্ট ({n}টি): {label}","studio_title":"🎨 নান্দনিক ফটো স্টুডিও","studio_hint":"📸 গ্যালারি থেকে ছবি বাছুন 👉 ফিল্টার দিন 👉 লেখা আঙুলে টেনে সাজান 👉 নিচে সেভ করুন।","choose_photo":"🖼️ গ্যালারি থেকে ছবি বাছুন","filter_lbl":"🎭 ফিল্টার:","flt_moody":"🌫️ মুডি","flt_bw":"🖤 সাদা-কালো","flt_warm":"🌆 সানসেট","flt_vintage":"📷 ভিন্টেজ","flt_cool":"❄️ কুল","flt_fade":"🌙 ফেড","flt_none":"✨ আসল","size_lbl":"📐 সাইজ:","tcolor_lbl":"🎨 লেখার রঙ:","align_lbl":"↔️ সাজানো:","align_left":"বামে","align_center":"মাঝে","align_right":"ডানে","bg_lbl":"🌈 ব্যাকগ্রাউন্ড:","wm_top":"📍 ওয়াটারমার্ক: ওপরে","wm_bottom":"📍 ওয়াটারমার্ক: নিচে","cap_text_lbl":"✍️ ক্যাপশনের লেখা:","tsize_lbl":"🔠 লেখার সাইজ:","pos_lbl":"↕️ উপর-নিচ:","dark_lbl":"🌑 অন্ধকার:","wm_name_lbl":"🕊️ ওয়াটারমার্ক / আইডির নাম:","wm_ph":"যেমন: Who —^?","ai_from_photo":"🤖 এই ছবি দেখে AI ক্যাপশন বানাও","share_img":"📤 ছবি শেয়ার","share_wa":"💬 WhatsApp-এ ক্যাপশন","save_hd":"📥 HD ছবি সেভ","drag_on":"🖐️ আঙুলে লেখা সরানো: চালু","drag_off":"🖐️ আঙুলে লেখা সরানো: বন্ধ","drag_tip":"ক্যানভাসে আঙুল টেনে লেখা যেখানে খুশি বসান। পেজ স্ক্রল করতে ক্যানভাসের বাইরে ধরুন বা এটা বন্ধ করুন।","reset_pos":"↺ জায়গা রিসেট","studio_topic":"ছবির দৃশ্য অনুযায়ী","ai_title":"🤖 এআই ক্যাপশন স্টুডিও","ai_hint":"যা নিয়ে ক্যাপশন চান লিখুন, অথবা ছবি দিন। AI ছবি দেখে ক্যাপশন ও ভাইরাল হ্যাশট্যাগ বানিয়ে দেবে।","mode_caption":"✍️ ক্যাপশন","mode_improve":"✏️ লাইন ভালো করুন","mode_translate":"🌐 অনুবাদ","mode_poem":"📜 কবিতা / শায়েরি","mode_festival":"🎉 উৎসব","mode_bio":"👤 বায়ো","mode_reply":"💬 কমেন্টের উত্তর","mode_title":"🎬 ভিডিওর টাইটেল","mode_hook":"🎣 হুক ও স্ক্রিপ্ট","mode_plan":"🗓️ ৭ দিনের প্ল্যান","mode_tags":"#️⃣ হ্যাশট্যাগ","mode_banglish":"🔤 বাংলিশ","topic_lbl":"📝 বিষয় / মুড / আপনার লেখা:","topic_ph":"যেমন: বৃষ্টির বিকেল, পুরনো বন্ধুর কথা মনে পড়া...","style_lbl":"🎭 স্টাইল:","tone_deep":"গভীর ও নান্দনিক","tone_romantic":"রোমান্টিক","tone_motiv":"মোটিভেশনাল","tone_islamic":"ইসলামিক","tone_funny":"ফানি","tone_sad":"মন খারাপ","pick_img":"ছবি দিন (ঐচ্ছিক)","pick_img_done":"✅ ছবি বাছা হয়েছে (বদলান)","generate":"✨ তৈরি করুন","from_img":"👁️ ছবি দেখে ক্যাপশন বানাও","result":"🤖 ফলাফল","viral_tags":"🔥 ভাইরাল হ্যাশট্যাগ","copy_tags":"📋 হ্যাশট্যাগ কপি","ai_tag":"🤖 AI","save":"⭐ সেভ","key_on":"🔑 AI Key চালু আছে ({p})","key_edit":"✏️ Key বদলান","key_del":"🗑️ Key মুছুন","key_title":"🔑 AI চালু করুন (একবারের কাজ)","key_intro":"AI ব্যবহার করতে আপনার নিজের একটা API key লাগবে। নিচের বাটনে চাপলে key বানানোর পেজ খুলবে। key কপি করে এখানে বসান। key শুধু আপনার এই ফোনেই থাকবে।","key_open":"🔑 API Key বানান (ব্রাউজারে খুলবে)","key_steps_gemini":"১) বাটনে চাপুন, Google অ্যাকাউন্টে লগইন করুন। ২) \"Create API key\" চাপুন। ৩) key কপি করে নিচে বসিয়ে সেভ করুন। এটা ফ্রি, তবে দিনে সীমিত ব্যবহার করা যায়।","key_steps_claude":"১) বাটনে চাপুন, লগইন করুন। ২) \"Create Key\" চাপুন। ৩) key কপি করে নিচে বসিয়ে সেভ করুন। এটা পেইড সার্ভিস, Console-এ আগে ক্রেডিট কিনতে হয়।","key_paste_lbl":"📋 কপি করা Key এখানে বসান:","key_paste_ph":"এখানে paste করুন","key_save":"💾 Key সেভ করুন","key_link_note":"বাটন কাজ না করলে লিংকটা কপি করে ব্রাউজারে খুলুন:","key_copy_link":"📋 লিংক কপি","prov_gemini":"Gemini (ফ্রি)","prov_claude":"Claude (পেইড)","err_nokey":"AI চালাতে আগে উপরে API key সেট করুন।","err_badkey":"API key কাজ করছে না। নতুন key বানিয়ে বসান।","err_quota":"আজকের AI সীমা শেষ হয়েছে। পরে আবার চেষ্টা করুন।","err_net":"ইন্টারনেট সংযোগ চেক করুন।","err_busy":"AI এখন ব্যস্ত, একটু পরে চেষ্টা করুন।","err_nocaps":"ক্যাপশন তৈরি হয়নি, আবার চেষ্টা করুন।","tags_hint":"#️⃣ TikTok ও Reels-এ ভিডিও ছাড়ার সময় নিচের হ্যাশট্যাগ কপি করে পেস্ট করুন।","tagset_1":"🌥️ মেঘলা আকাশ ও প্রকৃতি","tagset_2":"🖤 গভীর ও ইমোশনাল","tagset_3":"⏳ পরিবর্তন ও বাস্তবতা","tagset_4":"🌙 রাতের নীরবতা","tagset_5":"🔥 ভাইরাল রিলস / TikTok","tagset_6":"💔 ইমোশনাল ও মন খারাপ","tagset_7":"🤲 ইসলামিক ও দোয়া","tagset_8":"💪 মোটিভেশন ও সাফল্য","tagset_9":"📸 ফটোগ্রাফি ও ভাইব","me_title":"➕ নিজের ক্যাপশন সেভ করুন","me_hint":"📝 মাথায় আসা নতুন লাইন এখানে লিখে রাখুন, পরে যেকোনো সময় ব্যবহার করতে পারবেন।","me_lbl":"✍️ ক্যাপশন লিখুন:","me_ph":"যেমন: কিছু মানুষ গল্পের মতো, পড়তে ভালো লাগে কিন্তু নিজের করা যায় না... 🥀","me_save":"💾 ক্যাপশন সেভ করুন","me_saved":"⭐ আপনার সেভ করা ক্যাপশন ({n}টি)","tag_mine":"⭐ আমার লেখা","set_title":"⚙️ সেটিংস","set_lang":"🌐 অ্যাপের ভাষা:","set_theme":"🌓 থিম:","th_light":"লাইট","th_auto":"অটো","th_dark":"ডার্ক","set_accent":"🎨 অ্যাকসেন্ট রঙ:","set_backup":"💾 ব্যাকআপ","export":"⬇️ এক্সপোর্ট","import":"⬆️ ইমপোর্ট","set_ai":"🔑 AI Key:","set_ai_none":"সেট করা নেই","set_ai_manage":"AI ট্যাবে key সেট করুন","set_guide":"🧭 গাইড আবার দেখুন","set_about":"ℹ️ অ্যাপ সম্পর্কে","about_text":"Who —^? ক্যাপশন ল্যাব · ভার্সন {v}। আপনার ক্যাপশন ও key শুধু এই ফোনে থাকে।","ob_lang_t":"ভাষা বেছে নিন","ob1_t":"ক্যাপশন ও ফটো স্টুডিও","ob1_d":"তৈরি ক্যাপশন কপি করুন অথবা ছবিতে বসিয়ে ফিল্টার, ফন্ট ও রঙ দিয়ে সাজান। লেখা আঙুলে টেনে সরানো যায়।","ob2_t":"AI ও হ্যাশট্যাগ","ob2_d":"বিষয় লিখুন বা ছবি দিন। AI আপনার ভাষায় ক্যাপশন, বায়ো, কবিতা ও ভাইরাল হ্যাশট্যাগ বানাবে।","ob3_t":"AI চালু করুন","ob3_d":"AI-র জন্য আপনার নিজের একটা ফ্রি API key লাগে। একটা বাটনে চাপলেই key বানানোর পেজ খুলবে।","ob_next":"পরের ধাপ","ob_skip":"বাদ দিন","ob_start":"শুরু করি","ob_setkey":"🔑 এখনই AI চালু করি","t_copied":"✅ কপি হয়ে গেছে!","t_saved_ai":"⭐ সেভ হয়েছে (ক্যাপশন ট্যাবে AI ✨)","t_to_studio":"🎨 ফটো স্টুডিওতে নেওয়া হয়েছে!","t_deleted":"🗑️ মুছে ফেলা হয়েছে","t_write_first":"⚠️ আগে কিছু লিখুন!","t_cap_saved":"✅ ক্যাপশন সেভ হয়েছে!","t_new_caps":"✅ {n}টি নতুন ক্যাপশন যোগ হয়েছে","t_img_picked":"🖼️ ছবি বাছা হয়েছে!","t_img_added":"🖼️ ছবি যোগ হয়েছে!","t_img_fail":"⚠️ ছবিটি খোলা যায়নি","t_save_unsupported":"⚠️ এখানে সেভ সাপোর্ট নেই। ছবিতে চেপে ধরে সেভ করুন।","t_img_make_fail":"⚠️ ছবি তৈরি হয়নি","t_img_saved":"✅ ছবি সেভ হয়েছে!","t_save_fail":"⚠️ সেভ করা যায়নি","t_bk_unavail":"⚠️ এখানে এক্সপোর্ট চালু নেই","t_bk_saved":"✅ ব্যাকআপ সেভ হয়েছে","t_bk_restored":"✅ ব্যাকআপ ফিরিয়ে আনা হয়েছে","t_bk_invalid":"⚠️ ব্যাকআপ ফাইলটি সঠিক নয়","t_ai_unavail":"⚠️ এখানে AI চালু নেই","t_link_copied":"✅ লিংক কপি হয়েছে","t_key_short":"⚠️ সঠিক API key বসান","t_key_saved":"✅ Key সেভ হয়েছে, এবার AI ব্যবহার করুন","t_key_del":"🗑️ Key মুছে ফেলা হয়েছে"},"en":{"nav_caps":"Captions","nav_studio":"Studio","nav_ai":"AI","nav_tags":"Tags","nav_me":"Me","app_sub":"✨ Aesthetic caption & photo studio","offline":"📡 No internet. AI and opening links won't work.","copy":"📋 Copy","share":"📤 Share","cancel":"Cancel","retry":"🔄 Try again","loading":"Loading...","generating":"Creating...","caps_hint":"💡 Copy a caption you like, or tap 'Put on photo' to make a post right away!","cap_day":"☀️ Caption of the day","use_photo":"🎨 Put on photo","search_ph":"🔍 Search captions (e.g. sky, time, silence)...","cat_all":"All ✨","cat_mine":"Mine ⭐","cat_ai":"AI ✨","cat_silence":"Silence 🕊️","cat_change":"Change ⏳","cat_sky":"Sky & Nature 🌥️","cat_reality":"Reality 🖤","cat_alone":"Loneliness 🌙","more_ai":"🔄 More AI captions","empty_cat":"😕 Nothing in this category yet.","lib_note":"ℹ️ The ready-made captions are in Bengali. AI will write in the language you choose.","font_btn":"🔤 Font ({n}): {label}","studio_title":"🎨 Aesthetic Photo Studio","studio_hint":"📸 Pick a photo from your gallery 👉 add a filter 👉 drag the text into place 👉 save below.","choose_photo":"🖼️ Pick a photo from gallery","filter_lbl":"🎭 Filter:","flt_moody":"🌫️ Moody","flt_bw":"🖤 Black & white","flt_warm":"🌆 Sunset","flt_vintage":"📷 Vintage","flt_cool":"❄️ Cool","flt_fade":"🌙 Fade","flt_none":"✨ Original","size_lbl":"📐 Size:","tcolor_lbl":"🎨 Text color:","align_lbl":"↔️ Align:","align_left":"Left","align_center":"Center","align_right":"Right","bg_lbl":"🌈 Background:","wm_top":"📍 Watermark: top","wm_bottom":"📍 Watermark: bottom","cap_text_lbl":"✍️ Caption text:","tsize_lbl":"🔠 Text size:","pos_lbl":"↕️ Up-down:","dark_lbl":"🌑 Darkness:","wm_name_lbl":"🕊️ Watermark / ID name:","wm_ph":"e.g. Who —^?","ai_from_photo":"🤖 Make AI captions from this photo","share_img":"📤 Share photo","share_wa":"💬 Caption to WhatsApp","save_hd":"📥 Save HD photo","drag_on":"🖐️ Drag text with finger: On","drag_off":"🖐️ Drag text with finger: Off","drag_tip":"Drag your finger on the canvas to place the text anywhere. To scroll the page, touch outside the canvas or turn this off.","reset_pos":"↺ Reset position","studio_topic":"Based on the photo's scene","ai_title":"🤖 AI Caption Studio","ai_hint":"Type what you want a caption about, or add a photo. AI will look at the photo and create captions and viral hashtags.","mode_caption":"✍️ Caption","mode_improve":"✏️ Improve a line","mode_translate":"🌐 Translate","mode_poem":"📜 Poem / Shayari","mode_festival":"🎉 Festival","mode_bio":"👤 Bio","mode_reply":"💬 Comment reply","mode_title":"🎬 Video title","mode_hook":"🎣 Hook & script","mode_plan":"🗓️ 7-day plan","mode_tags":"#️⃣ Hashtags","mode_banglish":"🔤 Banglish","topic_lbl":"📝 Topic / mood / your text:","topic_ph":"e.g. a rainy afternoon, remembering an old friend...","style_lbl":"🎭 Style:","tone_deep":"Deep & aesthetic","tone_romantic":"Romantic","tone_motiv":"Motivational","tone_islamic":"Islamic","tone_funny":"Funny","tone_sad":"Sad","pick_img":"Add a photo (optional)","pick_img_done":"✅ Photo selected (change)","generate":"✨ Create","from_img":"👁️ Make captions from photo","result":"🤖 Result","viral_tags":"🔥 Viral hashtags","copy_tags":"📋 Copy hashtags","ai_tag":"🤖 AI","save":"⭐ Save","key_on":"🔑 AI Key is active ({p})","key_edit":"✏️ Change Key","key_del":"🗑️ Delete Key","key_title":"🔑 Turn on AI (one-time setup)","key_intro":"To use AI you need your own API key. Tap the button below to open the key page. Copy the key and paste it here. The key stays only on this phone.","key_open":"🔑 Get API Key (opens in browser)","key_steps_gemini":"1) Tap the button and log in with your Google account. 2) Tap \"Create API key\". 3) Copy the key, paste it below and save. It's free, but daily usage is limited.","key_steps_claude":"1) Tap the button and log in. 2) Tap \"Create Key\". 3) Copy the key, paste it below and save. This is a paid service; you need to buy credits in the Console first.","key_paste_lbl":"📋 Paste the copied Key here:","key_paste_ph":"Paste here","key_save":"💾 Save Key","key_link_note":"If the button doesn't work, copy the link and open it in your browser:","key_copy_link":"📋 Copy link","prov_gemini":"Gemini (free)","prov_claude":"Claude (paid)","err_nokey":"Set your API key above before using AI.","err_badkey":"The API key isn't working. Create a new key and paste it.","err_quota":"Today's AI limit is used up. Please try again later.","err_net":"Check your internet connection.","err_busy":"AI is busy right now. Please try again in a moment.","err_nocaps":"Captions weren't created. Please try again.","tags_hint":"#️⃣ Copy and paste the hashtags below when you post on TikTok and Reels.","tagset_1":"🌥️ Cloudy sky & nature","tagset_2":"🖤 Deep & emotional","tagset_3":"⏳ Change & reality","tagset_4":"🌙 Night silence","tagset_5":"🔥 Viral Reels / TikTok","tagset_6":"💔 Emotional & sad","tagset_7":"🤲 Islamic & dua","tagset_8":"💪 Motivation & success","tagset_9":"📸 Photography & vibe","me_title":"➕ Save your own caption","me_hint":"📝 Write down any new line that comes to mind, and use it anytime later.","me_lbl":"✍️ Write a caption:","me_ph":"e.g. Some people are like stories, lovely to read but never yours... 🥀","me_save":"💾 Save caption","me_saved":"⭐ Your saved captions ({n})","tag_mine":"⭐ Mine","set_title":"⚙️ Settings","set_lang":"🌐 App language:","set_theme":"🌓 Theme:","th_light":"Light","th_auto":"Auto","th_dark":"Dark","set_accent":"🎨 Accent color:","set_backup":"💾 Backup","export":"⬇️ Export","import":"⬆️ Import","set_ai":"🔑 AI Key:","set_ai_none":"Not set","set_ai_manage":"Set the key in the AI tab","set_guide":"🧭 View guide again","set_about":"ℹ️ About the app","about_text":"Who —^? Caption Lab · Version {v}. Your captions and key stay only on this phone.","ob_lang_t":"Choose a language","ob1_t":"Caption & Photo Studio","ob1_d":"Copy ready-made captions, or put them on a photo and style it with filters, fonts and colors. You can drag the text with your finger.","ob2_t":"AI & Hashtags","ob2_d":"Type a topic or add a photo. AI will create captions, bios, poems and viral hashtags in your language.","ob3_t":"Turn on AI","ob3_d":"AI needs your own free API key. Tap one button and the key page opens.","ob_next":"Next","ob_skip":"Skip","ob_start":"Let's start","ob_setkey":"🔑 Turn on AI now","t_copied":"✅ Copied!","t_saved_ai":"⭐ Saved (in Captions tab under AI ✨)","t_to_studio":"🎨 Sent to Photo Studio!","t_deleted":"🗑️ Deleted","t_write_first":"⚠️ Write something first!","t_cap_saved":"✅ Caption saved!","t_new_caps":"✅ {n} new captions added","t_img_picked":"🖼️ Photo selected!","t_img_added":"🖼️ Photo added!","t_img_fail":"⚠️ Couldn't open the photo","t_save_unsupported":"⚠️ Saving isn't supported here. Press and hold the photo to save it.","t_img_make_fail":"⚠️ Couldn't create the photo","t_img_saved":"✅ Photo saved!","t_save_fail":"⚠️ Couldn't save","t_bk_unavail":"⚠️ Export isn't available here","t_bk_saved":"✅ Backup saved","t_bk_restored":"✅ Backup restored","t_bk_invalid":"⚠️ This backup file isn't valid","t_ai_unavail":"⚠️ AI isn't available here","t_link_copied":"✅ Link copied","t_key_short":"⚠️ Enter a valid API key","t_key_saved":"✅ Key saved, you can use AI now","t_key_del":"🗑️ Key deleted"},"hi":{"nav_caps":"कैप्शन","nav_studio":"स्टूडियो","nav_ai":"AI","nav_tags":"टैग","nav_me":"मेरा","app_sub":"✨ एस्थेटिक कैप्शन और फोटो स्टूडियो","offline":"📡 इंटरनेट नहीं है। AI और लिंक खुलना बंद रहेगा।","copy":"📋 कॉपी","share":"📤 शेयर","cancel":"रद्द करें","retry":"🔄 फिर कोशिश करें","loading":"लोड हो रहा है...","generating":"बन रहा है...","caps_hint":"💡 पसंदीदा कैप्शन कॉपी करें या 'फोटो पर लगाएं' दबाकर सीधे पोस्ट बनाएं!","cap_day":"☀️ आज का कैप्शन","use_photo":"🎨 फोटो पर लगाएं","search_ph":"🔍 कैप्शन खोजें (जैसे: आसमान, वक्त, खामोशी)...","cat_all":"सब ✨","cat_mine":"मेरे लिखे ⭐","cat_ai":"AI ✨","cat_silence":"खामोशी 🕊️","cat_change":"बदलाव ⏳","cat_sky":"आसमान और प्रकृति 🌥️","cat_reality":"हकीकत 🖤","cat_alone":"तन्हाई 🌙","more_ai":"🔄 और AI कैप्शन","empty_cat":"😕 इस श्रेणी में अभी कुछ नहीं है।","lib_note":"ℹ️ बने-बनाए कैप्शन बंगाली में हैं। AI आपकी चुनी भाषा में लिखेगा।","font_btn":"🔤 फॉन्ट ({n}): {label}","studio_title":"🎨 एस्थेटिक फोटो स्टूडियो","studio_hint":"📸 गैलरी से फोटो चुनें 👉 फिल्टर लगाएं 👉 टेक्स्ट को उंगली से खींचकर सजाएं 👉 नीचे सेव करें।","choose_photo":"🖼️ गैलरी से फोटो चुनें","filter_lbl":"🎭 फिल्टर:","flt_moody":"🌫️ मूडी","flt_bw":"🖤 ब्लैक एंड व्हाइट","flt_warm":"🌆 सनसेट","flt_vintage":"📷 विंटेज","flt_cool":"❄️ कूल","flt_fade":"🌙 फेड","flt_none":"✨ ओरिजिनल","size_lbl":"📐 साइज:","tcolor_lbl":"🎨 टेक्स्ट का रंग:","align_lbl":"↔️ अलाइन:","align_left":"बाएं","align_center":"बीच में","align_right":"दाएं","bg_lbl":"🌈 बैकग्राउंड:","wm_top":"📍 वॉटरमार्क: ऊपर","wm_bottom":"📍 वॉटरमार्क: नीचे","cap_text_lbl":"✍️ कैप्शन टेक्स्ट:","tsize_lbl":"🔠 टेक्स्ट साइज:","pos_lbl":"↕️ ऊपर-नीचे:","dark_lbl":"🌑 अंधेरा:","wm_name_lbl":"🕊️ वॉटरमार्क / आईडी नाम:","wm_ph":"जैसे: Who —^?","ai_from_photo":"🤖 इस फोटो से AI कैप्शन बनाओ","share_img":"📤 फोटो शेयर","share_wa":"💬 WhatsApp पर कैप्शन","save_hd":"📥 HD फोटो सेव","drag_on":"🖐️ उंगली से टेक्स्ट खिसकाना: चालू","drag_off":"🖐️ उंगली से टेक्स्ट खिसकाना: बंद","drag_tip":"कैनवास पर उंगली खींचकर टेक्स्ट को जहां चाहें रखें। पेज स्क्रॉल करने के लिए कैनवास के बाहर छुएं या इसे बंद करें।","reset_pos":"↺ जगह रीसेट","studio_topic":"फोटो के दृश्य के अनुसार","ai_title":"🤖 AI कैप्शन स्टूडियो","ai_hint":"जिस बारे में कैप्शन चाहिए वह लिखें, या फोटो दें। AI फोटो देखकर कैप्शन और वायरल हैशटैग बना देगा।","mode_caption":"✍️ कैप्शन","mode_improve":"✏️ लाइन बेहतर करें","mode_translate":"🌐 अनुवाद","mode_poem":"📜 कविता / शायरी","mode_festival":"🎉 त्योहार","mode_bio":"👤 बायो","mode_reply":"💬 कमेंट का जवाब","mode_title":"🎬 वीडियो का टाइटल","mode_hook":"🎣 हुक और स्क्रिप्ट","mode_plan":"🗓️ 7 दिन का प्लान","mode_tags":"#️⃣ हैशटैग","mode_banglish":"🔤 बंगलिश","topic_lbl":"📝 विषय / मूड / आपका लिखा:","topic_ph":"जैसे: बारिश की शाम, पुराने दोस्त की याद...","style_lbl":"🎭 स्टाइल:","tone_deep":"गहरा और एस्थेटिक","tone_romantic":"रोमांटिक","tone_motiv":"मोटिवेशनल","tone_islamic":"इस्लामिक","tone_funny":"फनी","tone_sad":"उदास","pick_img":"फोटो दें (वैकल्पिक)","pick_img_done":"✅ फोटो चुनी गई (बदलें)","generate":"✨ बनाएं","from_img":"👁️ फोटो देखकर कैप्शन बनाओ","result":"🤖 नतीजा","viral_tags":"🔥 वायरल हैशटैग","copy_tags":"📋 हैशटैग कॉपी","ai_tag":"🤖 AI","save":"⭐ सेव","key_on":"🔑 AI Key चालू है ({p})","key_edit":"✏️ Key बदलें","key_del":"🗑️ Key हटाएं","key_title":"🔑 AI चालू करें (सिर्फ एक बार)","key_intro":"AI इस्तेमाल करने के लिए आपकी अपनी एक API key चाहिए। नीचे के बटन को दबाने पर key बनाने का पेज खुलेगा। key कॉपी करके यहां पेस्ट करें। key सिर्फ आपके इसी फोन में रहेगी।","key_open":"🔑 API Key बनाएं (ब्राउज़र में खुलेगा)","key_steps_gemini":"1) बटन दबाएं, Google अकाउंट से लॉगिन करें। 2) \"Create API key\" दबाएं। 3) key कॉपी करके नीचे पेस्ट करें और सेव करें। यह फ्री है, पर रोज़ का इस्तेमाल सीमित है।","key_steps_claude":"1) बटन दबाएं, लॉगिन करें। 2) \"Create Key\" दबाएं। 3) key कॉपी करके नीचे पेस्ट करें और सेव करें। यह पेड सर्विस है, Console में पहले क्रेडिट खरीदने पड़ते हैं।","key_paste_lbl":"📋 कॉपी की हुई Key यहां पेस्ट करें:","key_paste_ph":"यहां पेस्ट करें","key_save":"💾 Key सेव करें","key_link_note":"बटन काम न करे तो लिंक कॉपी करके ब्राउज़र में खोलें:","key_copy_link":"📋 लिंक कॉपी","prov_gemini":"Gemini (फ्री)","prov_claude":"Claude (पेड)","err_nokey":"AI चलाने से पहले ऊपर API key सेट करें।","err_badkey":"API key काम नहीं कर रही। नई key बनाकर पेस्ट करें।","err_quota":"आज की AI सीमा खत्म हो गई। बाद में फिर कोशिश करें।","err_net":"इंटरनेट कनेक्शन जांचें।","err_busy":"AI अभी व्यस्त है, थोड़ी देर बाद कोशिश करें।","err_nocaps":"कैप्शन नहीं बने, फिर कोशिश करें।","tags_hint":"#️⃣ TikTok और Reels पर वीडियो डालते समय नीचे के हैशटैग कॉपी करके पेस्ट करें।","tagset_1":"🌥️ बादल भरा आसमान और प्रकृति","tagset_2":"🖤 गहरा और इमोशनल","tagset_3":"⏳ बदलाव और हकीकत","tagset_4":"🌙 रात की खामोशी","tagset_5":"🔥 वायरल Reels / TikTok","tagset_6":"💔 इमोशनल और उदास","tagset_7":"🤲 इस्लामिक और दुआ","tagset_8":"💪 मोटिवेशन और सफलता","tagset_9":"📸 फोटोग्राफी और वाइब","me_title":"➕ अपना कैप्शन सेव करें","me_hint":"📝 मन में आई नई लाइन यहां लिख रखें, बाद में कभी भी इस्तेमाल कर सकेंगे।","me_lbl":"✍️ कैप्शन लिखें:","me_ph":"जैसे: कुछ लोग कहानी जैसे होते हैं, पढ़ने में अच्छे लगते हैं पर अपने नहीं हो पाते... 🥀","me_save":"💾 कैप्शन सेव करें","me_saved":"⭐ आपके सेव किए कैप्शन ({n})","tag_mine":"⭐ मेरे लिखे","set_title":"⚙️ सेटिंग्स","set_lang":"🌐 ऐप की भाषा:","set_theme":"🌓 थीम:","th_light":"लाइट","th_auto":"ऑटो","th_dark":"डार्क","set_accent":"🎨 एक्सेंट रंग:","set_backup":"💾 बैकअप","export":"⬇️ एक्सपोर्ट","import":"⬆️ इम्पोर्ट","set_ai":"🔑 AI Key:","set_ai_none":"सेट नहीं है","set_ai_manage":"AI टैब में key सेट करें","set_guide":"🧭 गाइड फिर से देखें","set_about":"ℹ️ ऐप के बारे में","about_text":"Who —^? कैप्शन लैब · वर्शन {v}। आपके कैप्शन और key सिर्फ इसी फोन में रहते हैं।","ob_lang_t":"भाषा चुनें","ob1_t":"कैप्शन और फोटो स्टूडियो","ob1_d":"बने-बनाए कैप्शन कॉपी करें या फोटो पर लगाकर फिल्टर, फॉन्ट और रंगों से सजाएं। टेक्स्ट को उंगली से खींचकर खिसका सकते हैं।","ob2_t":"AI और हैशटैग","ob2_d":"विषय लिखें या फोटो दें। AI आपकी भाषा में कैप्शन, बायो, कविता और वायरल हैशटैग बनाएगा।","ob3_t":"AI चालू करें","ob3_d":"AI के लिए आपकी अपनी एक फ्री API key चाहिए। बस एक बटन दबाएं, key बनाने का पेज खुल जाएगा।","ob_next":"आगे","ob_skip":"छोड़ें","ob_start":"शुरू करें","ob_setkey":"🔑 अभी AI चालू करूं","t_copied":"✅ कॉपी हो गया!","t_saved_ai":"⭐ सेव हो गया (कैप्शन टैब में AI ✨)","t_to_studio":"🎨 फोटो स्टूडियो में भेज दिया!","t_deleted":"🗑️ हटा दिया गया","t_write_first":"⚠️ पहले कुछ लिखें!","t_cap_saved":"✅ कैप्शन सेव हो गया!","t_new_caps":"✅ {n} नए कैप्शन जुड़ गए","t_img_picked":"🖼️ फोटो चुन ली गई!","t_img_added":"🖼️ फोटो जुड़ गई!","t_img_fail":"⚠️ फोटो खुल नहीं सकी","t_save_unsupported":"⚠️ यहां सेव करना संभव नहीं है। फोटो को दबाए रखकर सेव करें।","t_img_make_fail":"⚠️ फोटो नहीं बन सकी","t_img_saved":"✅ फोटो सेव हो गई!","t_save_fail":"⚠️ सेव नहीं हो सका","t_bk_unavail":"⚠️ यहां एक्सपोर्ट उपलब्ध नहीं है","t_bk_saved":"✅ बैकअप सेव हो गया","t_bk_restored":"✅ बैकअप वापस आ गया","t_bk_invalid":"⚠️ बैकअप फाइल सही नहीं है","t_ai_unavail":"⚠️ यहां AI उपलब्ध नहीं है","t_link_copied":"✅ लिंक कॉपी हो गया","t_key_short":"⚠️ सही API key डालें","t_key_saved":"✅ Key सेव हो गई, अब AI इस्तेमाल करें","t_key_del":"🗑️ Key हटा दी गई"},"ur":{"nav_caps":"کیپشن","nav_studio":"اسٹوڈیو","nav_ai":"AI","nav_tags":"ٹیگز","nav_me":"میرا","app_sub":"✨ خوبصورت کیپشن اور فوٹو اسٹوڈیو","offline":"📡 انٹرنیٹ نہیں ہے۔ AI اور لنک کھولنا بند رہے گا۔","copy":"📋 کاپی","share":"📤 شیئر","cancel":"منسوخ","retry":"🔄 دوبارہ کوشش","loading":"لوڈ ہو رہا ہے...","generating":"تیار ہو رہا ہے...","caps_hint":"💡 پسندیدہ کیپشن کاپی کریں یا 'تصویر پر لگائیں' دبا کر سیدھا پوسٹ بنائیں!","cap_day":"☀️ آج کا کیپشن","use_photo":"🎨 تصویر پر لگائیں","search_ph":"🔍 کیپشن تلاش کریں (مثلاً: آسمان، وقت، خاموشی)...","cat_all":"سب ✨","cat_mine":"میری تحریر ⭐","cat_ai":"AI ✨","cat_silence":"خاموشی 🕊️","cat_change":"تبدیلی ⏳","cat_sky":"آسمان اور فطرت 🌥️","cat_reality":"حقیقت 🖤","cat_alone":"تنہائی 🌙","more_ai":"🔄 مزید AI کیپشن","empty_cat":"😕 اس زمرے میں ابھی کچھ نہیں ہے۔","lib_note":"ℹ️ تیار کیپشن بنگالی میں ہیں۔ AI آپ کی منتخب زبان میں لکھے گا۔","font_btn":"🔤 فونٹ ({n}): {label}","studio_title":"🎨 خوبصورت فوٹو اسٹوڈیو","studio_hint":"📸 گیلری سے تصویر چنیں 👉 فلٹر لگائیں 👉 متن کو انگلی سے کھینچ کر سجائیں 👉 نیچے سے محفوظ کریں۔","choose_photo":"🖼️ گیلری سے تصویر چنیں","filter_lbl":"🎭 فلٹر:","flt_moody":"🌫️ موڈی","flt_bw":"🖤 سیاہ و سفید","flt_warm":"🌆 سن سیٹ","flt_vintage":"📷 وِنٹیج","flt_cool":"❄️ کول","flt_fade":"🌙 فیڈ","flt_none":"✨ اصل","size_lbl":"📐 سائز:","tcolor_lbl":"🎨 متن کا رنگ:","align_lbl":"↔️ ترتیب:","align_left":"بائیں","align_center":"درمیان","align_right":"دائیں","bg_lbl":"🌈 پس منظر:","wm_top":"📍 واٹرمارک: اوپر","wm_bottom":"📍 واٹرمارک: نیچے","cap_text_lbl":"✍️ کیپشن کا متن:","tsize_lbl":"🔠 متن کا سائز:","pos_lbl":"↕️ اوپر نیچے:","dark_lbl":"🌑 اندھیرا:","wm_name_lbl":"🕊️ واٹرمارک / آئی ڈی کا نام:","wm_ph":"مثلاً: Who —^?","ai_from_photo":"🤖 اس تصویر سے AI کیپشن بناؤ","share_img":"📤 تصویر شیئر","share_wa":"💬 WhatsApp پر کیپشن","save_hd":"📥 HD تصویر محفوظ","drag_on":"🖐️ انگلی سے متن ہلانا: آن","drag_off":"🖐️ انگلی سے متن ہلانا: آف","drag_tip":"کینوس پر انگلی کھینچ کر متن جہاں چاہیں رکھیں۔ صفحہ اسکرول کرنے کے لیے کینوس سے باہر پکڑیں یا اسے بند کر دیں۔","reset_pos":"↺ جگہ ری سیٹ","studio_topic":"تصویر کے منظر کے مطابق","ai_title":"🤖 AI کیپشن اسٹوڈیو","ai_hint":"جس موضوع پر کیپشن چاہیے وہ لکھیں، یا تصویر دیں۔ AI تصویر دیکھ کر کیپشن اور وائرل ہیش ٹیگ بنا دے گا۔","mode_caption":"✍️ کیپشن","mode_improve":"✏️ لائن بہتر کریں","mode_translate":"🌐 ترجمہ","mode_poem":"📜 نظم / شاعری","mode_festival":"🎉 تہوار","mode_bio":"👤 بائیو","mode_reply":"💬 کمنٹ کا جواب","mode_title":"🎬 ویڈیو کا ٹائٹل","mode_hook":"🎣 ہُک اور اسکرپٹ","mode_plan":"🗓️ 7 دن کا پلان","mode_tags":"#️⃣ ہیش ٹیگ","mode_banglish":"🔤 بنگلش","topic_lbl":"📝 موضوع / موڈ / آپ کی تحریر:","topic_ph":"مثلاً: بارش کی شام، پرانے دوست کی یاد...","style_lbl":"🎭 اسٹائل:","tone_deep":"گہرا اور خوبصورت","tone_romantic":"رومانوی","tone_motiv":"حوصلہ افزا","tone_islamic":"اسلامی","tone_funny":"مزاحیہ","tone_sad":"اداس","pick_img":"تصویر دیں (اختیاری)","pick_img_done":"✅ تصویر چن لی گئی (بدلیں)","generate":"✨ تیار کریں","from_img":"👁️ تصویر دیکھ کر کیپشن بناؤ","result":"🤖 نتیجہ","viral_tags":"🔥 وائرل ہیش ٹیگ","copy_tags":"📋 ہیش ٹیگ کاپی","ai_tag":"🤖 AI","save":"⭐ محفوظ","key_on":"🔑 AI Key فعال ہے ({p})","key_edit":"✏️ Key بدلیں","key_del":"🗑️ Key حذف کریں","key_title":"🔑 AI فعال کریں (صرف ایک بار)","key_intro":"AI استعمال کرنے کے لیے آپ کو اپنی ایک API key چاہیے۔ نیچے بٹن دبائیں تو key بنانے کا صفحہ کھل جائے گا۔ key کاپی کر کے یہاں پیسٹ کریں۔ key صرف آپ کے اسی فون میں رہے گی۔","key_open":"🔑 API Key بنائیں (براؤزر میں کھلے گا)","key_steps_gemini":"1) بٹن دبائیں اور Google اکاؤنٹ میں لاگ اِن کریں۔ 2) \"Create API key\" دبائیں۔ 3) key کاپی کر کے نیچے پیسٹ کریں اور محفوظ کریں۔ یہ مفت ہے، مگر روزانہ استعمال محدود ہے۔","key_steps_claude":"1) بٹن دبائیں اور لاگ اِن کریں۔ 2) \"Create Key\" دبائیں۔ 3) key کاپی کر کے نیچے پیسٹ کریں اور محفوظ کریں۔ یہ ادا شدہ سروس ہے، Console میں پہلے کریڈٹ خریدنا پڑتا ہے۔","key_paste_lbl":"📋 کاپی کی ہوئی Key یہاں پیسٹ کریں:","key_paste_ph":"یہاں پیسٹ کریں","key_save":"💾 Key محفوظ کریں","key_link_note":"اگر بٹن کام نہ کرے تو لنک کاپی کر کے براؤزر میں کھولیں:","key_copy_link":"📋 لنک کاپی","prov_gemini":"Gemini (مفت)","prov_claude":"Claude (ادا شدہ)","err_nokey":"AI چلانے سے پہلے اوپر API key سیٹ کریں۔","err_badkey":"API key کام نہیں کر رہی۔ نئی key بنا کر لگائیں۔","err_quota":"آج کی AI حد ختم ہو گئی۔ بعد میں دوبارہ کوشش کریں۔","err_net":"انٹرنیٹ کنکشن چیک کریں۔","err_busy":"AI ابھی مصروف ہے، تھوڑی دیر بعد کوشش کریں۔","err_nocaps":"کیپشن نہیں بنا، دوبارہ کوشش کریں۔","tags_hint":"#️⃣ TikTok اور Reels پر ویڈیو ڈالتے وقت نیچے کے ہیش ٹیگ کاپی کر کے پیسٹ کریں۔","tagset_1":"🌥️ ابر آلود آسمان اور فطرت","tagset_2":"🖤 گہرے اور جذباتی","tagset_3":"⏳ تبدیلی اور حقیقت","tagset_4":"🌙 رات کی خاموشی","tagset_5":"🔥 وائرل Reels / TikTok","tagset_6":"💔 جذباتی اور اداس","tagset_7":"🤲 اسلامی اور دعا","tagset_8":"💪 حوصلہ اور کامیابی","tagset_9":"📸 فوٹوگرافی اور وائب","me_title":"➕ اپنا کیپشن محفوظ کریں","me_hint":"📝 ذہن میں آنے والی نئی لائن یہاں لکھ لیں، بعد میں کبھی بھی استعمال کر سکتے ہیں۔","me_lbl":"✍️ کیپشن لکھیں:","me_ph":"مثلاً: کچھ لوگ کہانی جیسے ہوتے ہیں، پڑھنے میں اچھے لگتے ہیں مگر اپنے نہیں بن سکتے... 🥀","me_save":"💾 کیپشن محفوظ کریں","me_saved":"⭐ آپ کے محفوظ کیپشن ({n})","tag_mine":"⭐ میری تحریر","set_title":"⚙️ سیٹنگز","set_lang":"🌐 ایپ کی زبان:","set_theme":"🌓 تھیم:","th_light":"لائٹ","th_auto":"آٹو","th_dark":"ڈارک","set_accent":"🎨 ایکسنٹ رنگ:","set_backup":"💾 بیک اپ","export":"⬇️ ایکسپورٹ","import":"⬆️ امپورٹ","set_ai":"🔑 AI Key:","set_ai_none":"سیٹ نہیں ہے","set_ai_manage":"AI ٹیب میں key سیٹ کریں","set_guide":"🧭 گائیڈ دوبارہ دیکھیں","set_about":"ℹ️ ایپ کے بارے میں","about_text":"Who —^? کیپشن لیب · ورژن {v}۔ آپ کے کیپشن اور key صرف اسی فون میں رہتے ہیں۔","ob_lang_t":"زبان چنیں","ob1_t":"کیپشن اور فوٹو اسٹوڈیو","ob1_d":"تیار کیپشن کاپی کریں یا تصویر پر لگا کر فلٹر، فونٹ اور رنگوں سے سجائیں۔ متن انگلی سے کھینچ کر ہلایا جا سکتا ہے۔","ob2_t":"AI اور ہیش ٹیگ","ob2_d":"موضوع لکھیں یا تصویر دیں۔ AI آپ کی زبان میں کیپشن، بائیو، شاعری اور وائرل ہیش ٹیگ بنائے گا۔","ob3_t":"AI فعال کریں","ob3_d":"AI کے لیے آپ کو اپنی ایک مفت API key چاہیے۔ ایک بٹن دبانے سے key بنانے کا صفحہ کھل جائے گا۔","ob_next":"اگلا","ob_skip":"چھوڑیں","ob_start":"شروع کریں","ob_setkey":"🔑 ابھی AI فعال کریں","t_copied":"✅ کاپی ہو گیا!","t_saved_ai":"⭐ محفوظ ہو گیا (کیپشن ٹیب میں AI ✨)","t_to_studio":"🎨 فوٹو اسٹوڈیو میں لے جایا گیا!","t_deleted":"🗑️ حذف کر دیا گیا","t_write_first":"⚠️ پہلے کچھ لکھیں!","t_cap_saved":"✅ کیپشن محفوظ ہو گیا!","t_new_caps":"✅ {n} نئے کیپشن شامل ہو گئے","t_img_picked":"🖼️ تصویر چن لی گئی!","t_img_added":"🖼️ تصویر شامل ہو گئی!","t_img_fail":"⚠️ تصویر کھل نہیں سکی","t_save_unsupported":"⚠️ یہاں محفوظ کرنا ممکن نہیں۔ تصویر کو دبائے رکھ کر محفوظ کریں۔","t_img_make_fail":"⚠️ تصویر نہیں بنی","t_img_saved":"✅ تصویر محفوظ ہو گئی!","t_save_fail":"⚠️ محفوظ نہیں ہو سکا","t_bk_unavail":"⚠️ یہاں ایکسپورٹ دستیاب نہیں","t_bk_saved":"✅ بیک اپ محفوظ ہو گیا","t_bk_restored":"✅ بیک اپ بحال ہو گیا","t_bk_invalid":"⚠️ بیک اپ فائل درست نہیں","t_ai_unavail":"⚠️ یہاں AI دستیاب نہیں","t_link_copied":"✅ لنک کاپی ہو گیا","t_key_short":"⚠️ درست API key پیسٹ کریں","t_key_saved":"✅ Key محفوظ ہو گئی، اب AI استعمال کریں","t_key_del":"🗑️ Key حذف کر دی گئی"},"ar":{"nav_caps":"التعليقات","nav_studio":"الاستوديو","nav_ai":"AI","nav_tags":"الوسوم","nav_me":"حسابي","app_sub":"✨ استوديو تعليقات وصور أنيق","offline":"📡 لا يوجد إنترنت. لن يعمل AI ولا فتح الروابط.","copy":"📋 نسخ","share":"📤 مشاركة","cancel":"إلغاء","retry":"🔄 حاول مرة أخرى","loading":"جارٍ التحميل...","generating":"جارٍ الإنشاء...","caps_hint":"💡 انسخ التعليق الذي يعجبك أو اضغط 'ضع على الصورة' لتصنع منشورًا مباشرة!","cap_day":"☀️ تعليق اليوم","use_photo":"🎨 ضع على الصورة","search_ph":"🔍 ابحث عن تعليق (مثل: السماء، الوقت، الصمت)...","cat_all":"الكل ✨","cat_mine":"كتاباتي ⭐","cat_ai":"AI ✨","cat_silence":"الصمت 🕊️","cat_change":"التغيير ⏳","cat_sky":"السماء والطبيعة 🌥️","cat_reality":"الواقع 🖤","cat_alone":"الوحدة 🌙","more_ai":"🔄 المزيد من تعليقات AI","empty_cat":"😕 لا يوجد شيء في هذه الفئة بعد.","lib_note":"ℹ️ التعليقات الجاهزة مكتوبة بالبنغالية. سيكتب AI بلغتك التي تختارها.","font_btn":"🔤 الخطوط ({n}): {label}","studio_title":"🎨 استوديو الصور الأنيق","studio_hint":"📸 اختر صورة من المعرض 👉 أضف فلترًا 👉 اسحب النص بإصبعك ورتّبه 👉 احفظ من الأسفل.","choose_photo":"🖼️ اختر صورة من المعرض","filter_lbl":"🎭 الفلتر:","flt_moody":"🌫️ كئيب","flt_bw":"🖤 أبيض وأسود","flt_warm":"🌆 غروب","flt_vintage":"📷 كلاسيكي","flt_cool":"❄️ بارد","flt_fade":"🌙 باهت","flt_none":"✨ الأصلي","size_lbl":"📐 الحجم:","tcolor_lbl":"🎨 لون النص:","align_lbl":"↔️ المحاذاة:","align_left":"يسار","align_center":"وسط","align_right":"يمين","bg_lbl":"🌈 الخلفية:","wm_top":"📍 العلامة المائية: أعلى","wm_bottom":"📍 العلامة المائية: أسفل","cap_text_lbl":"✍️ نص التعليق:","tsize_lbl":"🔠 حجم النص:","pos_lbl":"↕️ أعلى / أسفل:","dark_lbl":"🌑 التعتيم:","wm_name_lbl":"🕊️ العلامة المائية / اسم الحساب:","wm_ph":"مثل: Who —^?","ai_from_photo":"🤖 اصنع تعليقًا بـ AI من هذه الصورة","share_img":"📤 مشاركة الصورة","share_wa":"💬 التعليق عبر WhatsApp","save_hd":"📥 حفظ الصورة HD","drag_on":"🖐️ تحريك النص بالإصبع: مفعّل","drag_off":"🖐️ تحريك النص بالإصبع: متوقف","drag_tip":"اسحب بإصبعك على اللوحة لتضع النص أينما تشاء. لتمرير الصفحة، المس خارج اللوحة أو أوقف هذا الخيار.","reset_pos":"↺ إعادة المكان","studio_topic":"حسب مشهد الصورة","ai_title":"🤖 استوديو تعليقات AI","ai_hint":"اكتب موضوع التعليق أو أضف صورة. سيشاهد AI الصورة ويصنع لك تعليقًا وهاشتاغات رائجة.","mode_caption":"✍️ تعليق","mode_improve":"✏️ حسّن الجملة","mode_translate":"🌐 ترجمة","mode_poem":"📜 شعر / خواطر","mode_festival":"🎉 مناسبات","mode_bio":"👤 نبذة","mode_reply":"💬 رد على تعليق","mode_title":"🎬 عنوان فيديو","mode_hook":"🎣 افتتاحية وسيناريو","mode_plan":"🗓️ خطة 7 أيام","mode_tags":"#️⃣ هاشتاغ","mode_banglish":"🔤 بنغليش","topic_lbl":"📝 الموضوع / المزاج / نصك:","topic_ph":"مثل: عصر ماطر، تذكّر صديق قديم...","style_lbl":"🎭 الأسلوب:","tone_deep":"عميق وأنيق","tone_romantic":"رومانسي","tone_motiv":"تحفيزي","tone_islamic":"إسلامي","tone_funny":"مضحك","tone_sad":"حزين","pick_img":"أضف صورة (اختياري)","pick_img_done":"✅ تم اختيار الصورة (غيّرها)","generate":"✨ إنشاء","from_img":"👁️ اصنع تعليقًا من الصورة","result":"🤖 النتيجة","viral_tags":"🔥 هاشتاغات رائجة","copy_tags":"📋 نسخ الهاشتاغات","ai_tag":"🤖 AI","save":"⭐ حفظ","key_on":"🔑 AI Key مفعّل ({p})","key_edit":"✏️ تغيير Key","key_del":"🗑️ حذف Key","key_title":"🔑 تفعيل AI (مرة واحدة فقط)","key_intro":"لاستخدام AI تحتاج إلى API key خاص بك. اضغط الزر أدناه لتفتح صفحة إنشاء key. انسخ key والصقه هنا. سيبقى key على هذا الهاتف فقط.","key_open":"🔑 أنشئ API Key (يُفتح في المتصفح)","key_steps_gemini":"1) اضغط الزر وسجّل الدخول بحساب Google. 2) اضغط \"Create API key\". 3) انسخ key والصقه في الأسفل ثم احفظ. الخدمة مجانية لكن الاستخدام اليومي محدود.","key_steps_claude":"1) اضغط الزر وسجّل الدخول. 2) اضغط \"Create Key\". 3) انسخ key والصقه في الأسفل ثم احفظ. هذه خدمة مدفوعة، ويجب شراء رصيد أولًا من Console.","key_paste_lbl":"📋 الصق Key المنسوخ هنا:","key_paste_ph":"الصق هنا","key_save":"💾 حفظ Key","key_link_note":"إذا لم يعمل الزر، انسخ الرابط وافتحه في المتصفح:","key_copy_link":"📋 نسخ الرابط","prov_gemini":"Gemini (مجاني)","prov_claude":"Claude (مدفوع)","err_nokey":"اضبط API key في الأعلى قبل تشغيل AI.","err_badkey":"API key لا يعمل. أنشئ key جديدًا والصقه.","err_quota":"انتهى حد AI اليوم. حاول لاحقًا.","err_net":"تحقق من اتصال الإنترنت.","err_busy":"AI مشغول الآن، حاول بعد قليل.","err_nocaps":"لم يتم إنشاء التعليق، حاول مرة أخرى.","tags_hint":"#️⃣ عند نشر فيديو على TikTok وReels، انسخ الهاشتاغات أدناه والصقها.","tagset_1":"🌥️ سماء غائمة وطبيعة","tagset_2":"🖤 عميق ومؤثر","tagset_3":"⏳ التغيير والواقع","tagset_4":"🌙 صمت الليل","tagset_5":"🔥 Reels / TikTok رائج","tagset_6":"💔 مشاعر وحزن","tagset_7":"🤲 إسلامي ودعاء","tagset_8":"💪 تحفيز ونجاح","tagset_9":"📸 تصوير وأجواء","me_title":"➕ احفظ تعليقك الخاص","me_hint":"📝 اكتب هنا أي سطر جديد يخطر ببالك لتستخدمه في أي وقت لاحقًا.","me_lbl":"✍️ اكتب التعليق:","me_ph":"مثل: بعض الناس كالحكايات، جميل أن تقرأهم لكن لا يمكن أن يصبحوا لك... 🥀","me_save":"💾 حفظ التعليق","me_saved":"⭐ تعليقاتك المحفوظة ({n})","tag_mine":"⭐ كتاباتي","set_title":"⚙️ الإعدادات","set_lang":"🌐 لغة التطبيق:","set_theme":"🌓 المظهر:","th_light":"فاتح","th_auto":"تلقائي","th_dark":"داكن","set_accent":"🎨 لون التمييز:","set_backup":"💾 نسخ احتياطي","export":"⬇️ تصدير","import":"⬆️ استيراد","set_ai":"🔑 AI Key:","set_ai_none":"غير مضبوط","set_ai_manage":"اضبط key من تبويب AI","set_guide":"🧭 شاهد الدليل مرة أخرى","set_about":"ℹ️ حول التطبيق","about_text":"Who —^? مختبر التعليقات · الإصدار {v}. تعليقاتك وkey تبقى على هذا الهاتف فقط.","ob_lang_t":"اختر اللغة","ob1_t":"استوديو التعليقات والصور","ob1_d":"انسخ التعليقات الجاهزة أو ضعها على صورة وزيّنها بالفلاتر والخطوط والألوان. يمكنك سحب النص بإصبعك.","ob2_t":"AI والهاشتاغات","ob2_d":"اكتب موضوعًا أو أضف صورة. سيكتب AI بلغتك تعليقات ونبذات وشعرًا وهاشتاغات رائجة.","ob3_t":"فعّل AI","ob3_d":"يحتاج AI إلى API key مجاني خاص بك. بضغطة زر واحدة تُفتح صفحة إنشاء key.","ob_next":"التالي","ob_skip":"تخطي","ob_start":"لنبدأ","ob_setkey":"🔑 فعّل AI الآن","t_copied":"✅ تم النسخ!","t_saved_ai":"⭐ تم الحفظ (في تبويب التعليقات AI ✨)","t_to_studio":"🎨 تم النقل إلى استوديو الصور!","t_deleted":"🗑️ تم الحذف","t_write_first":"⚠️ اكتب شيئًا أولًا!","t_cap_saved":"✅ تم حفظ التعليق!","t_new_caps":"✅ تمت إضافة {n} تعليقات جديدة","t_img_picked":"🖼️ تم اختيار الصورة!","t_img_added":"🖼️ تمت إضافة الصورة!","t_img_fail":"⚠️ تعذّر فتح الصورة","t_save_unsupported":"⚠️ الحفظ غير مدعوم هنا. اضغط مطولًا على الصورة لحفظها.","t_img_make_fail":"⚠️ لم يتم إنشاء الصورة","t_img_saved":"✅ تم حفظ الصورة!","t_save_fail":"⚠️ تعذّر الحفظ","t_bk_unavail":"⚠️ التصدير غير متاح هنا","t_bk_saved":"✅ تم حفظ النسخة الاحتياطية","t_bk_restored":"✅ تمت استعادة النسخة الاحتياطية","t_bk_invalid":"⚠️ ملف النسخة الاحتياطية غير صالح","t_ai_unavail":"⚠️ AI غير متاح هنا","t_link_copied":"✅ تم نسخ الرابط","t_key_short":"⚠️ الصق API key صحيحًا","t_key_saved":"✅ تم حفظ Key، يمكنك الآن استخدام AI","t_key_del":"🗑️ تم حذف Key"},"id":{"nav_caps":"Caption","nav_studio":"Studio","nav_ai":"AI","nav_tags":"Tagar","nav_me":"Saya","app_sub":"✨ Studio caption & foto estetik","offline":"📡 Tidak ada internet. AI dan pembukaan tautan tidak tersedia.","copy":"📋 Salin","share":"📤 Bagikan","cancel":"Batal","retry":"🔄 Coba lagi","loading":"Memuat...","generating":"Sedang membuat...","caps_hint":"💡 Salin caption favoritmu atau ketuk 'Pakai di foto' untuk langsung bikin postingan!","cap_day":"☀️ Caption hari ini","use_photo":"🎨 Pakai di foto","search_ph":"🔍 Cari caption (misal: langit, waktu, sunyi)...","cat_all":"Semua ✨","cat_mine":"Tulisanku ⭐","cat_ai":"AI ✨","cat_silence":"Sunyi 🕊️","cat_change":"Perubahan ⏳","cat_sky":"Langit & alam 🌥️","cat_reality":"Realita 🖤","cat_alone":"Kesendirian 🌙","more_ai":"🔄 Caption AI lainnya","empty_cat":"😕 Belum ada apa-apa di kategori ini.","lib_note":"ℹ️ Caption siap pakai ini berbahasa Bengali. AI akan menulis dalam bahasa pilihanmu.","font_btn":"🔤 Font ({n}): {label}","studio_title":"🎨 Studio foto estetik","studio_hint":"📸 Pilih foto dari galeri 👉 beri filter 👉 geser teks dengan jari 👉 simpan di bawah.","choose_photo":"🖼️ Pilih foto dari galeri","filter_lbl":"🎭 Filter:","flt_moody":"🌫️ Moody","flt_bw":"🖤 Hitam putih","flt_warm":"🌆 Senja","flt_vintage":"📷 Vintage","flt_cool":"❄️ Dingin","flt_fade":"🌙 Pudar","flt_none":"✨ Asli","size_lbl":"📐 Ukuran:","tcolor_lbl":"🎨 Warna teks:","align_lbl":"↔️ Perataan:","align_left":"Kiri","align_center":"Tengah","align_right":"Kanan","bg_lbl":"🌈 Latar belakang:","wm_top":"📍 Watermark: atas","wm_bottom":"📍 Watermark: bawah","cap_text_lbl":"✍️ Teks caption:","tsize_lbl":"🔠 Ukuran teks:","pos_lbl":"↕️ Posisi atas-bawah:","dark_lbl":"🌑 Gelap:","wm_name_lbl":"🕊️ Nama watermark / ID:","wm_ph":"Misal: Who —^?","ai_from_photo":"🤖 Buatkan caption AI dari foto ini","share_img":"📤 Bagikan foto","share_wa":"💬 Caption ke WhatsApp","save_hd":"📥 Simpan foto HD","drag_on":"🖐️ Geser teks dengan jari: aktif","drag_off":"🖐️ Geser teks dengan jari: mati","drag_tip":"Seret jari di kanvas untuk menaruh teks di mana saja. Untuk menggulir halaman, sentuh di luar kanvas atau matikan fitur ini.","reset_pos":"↺ Reset posisi","studio_topic":"sesuai suasana foto","ai_title":"🤖 Studio caption AI","ai_hint":"Tulis topik caption yang kamu mau, atau tambahkan foto. AI akan membuat caption dan tagar viral dari fotomu.","mode_caption":"✍️ Caption","mode_improve":"✏️ Percantik kalimat","mode_translate":"🌐 Terjemahan","mode_poem":"📜 Puisi / Syair","mode_festival":"🎉 Perayaan","mode_bio":"👤 Bio","mode_reply":"💬 Balas komentar","mode_title":"🎬 Judul video","mode_hook":"🎣 Hook & skrip","mode_plan":"🗓️ Rencana 7 hari","mode_tags":"#️⃣ Tagar","mode_banglish":"🔤 Banglish","topic_lbl":"📝 Topik / mood / tulisanmu:","topic_ph":"Misal: sore hujan, teringat sahabat lama...","style_lbl":"🎭 Gaya:","tone_deep":"Dalam & estetik","tone_romantic":"Romantis","tone_motiv":"Motivasi","tone_islamic":"Islami","tone_funny":"Lucu","tone_sad":"Sedih","pick_img":"Tambah foto (opsional)","pick_img_done":"✅ Foto dipilih (ganti)","generate":"✨ Buat","from_img":"👁️ Buat caption dari foto","result":"🤖 Hasil","viral_tags":"🔥 Tagar viral","copy_tags":"📋 Salin tagar","ai_tag":"🤖 AI","save":"⭐ Simpan","key_on":"🔑 AI Key aktif ({p})","key_edit":"✏️ Ganti Key","key_del":"🗑️ Hapus Key","key_title":"🔑 Aktifkan AI (cukup sekali)","key_intro":"Untuk memakai AI, kamu butuh API key sendiri. Ketuk tombol di bawah untuk membuka halaman pembuatan key. Salin key lalu tempel di sini. Key hanya tersimpan di ponselmu.","key_open":"🔑 Buat API Key (dibuka di browser)","key_steps_gemini":"1) Ketuk tombol, lalu masuk dengan akun Google. 2) Ketuk \"Create API key\". 3) Salin key, tempel di bawah, lalu simpan. Ini gratis, tapi pemakaian per hari terbatas.","key_steps_claude":"1) Ketuk tombol, lalu masuk. 2) Ketuk \"Create Key\". 3) Salin key, tempel di bawah, lalu simpan. Ini layanan berbayar, jadi beli kredit dulu di Console.","key_paste_lbl":"📋 Tempel Key yang disalin di sini:","key_paste_ph":"Tempel di sini","key_save":"💾 Simpan Key","key_link_note":"Kalau tombol tidak berfungsi, salin tautan ini dan buka di browser:","key_copy_link":"📋 Salin tautan","prov_gemini":"Gemini (gratis)","prov_claude":"Claude (berbayar)","err_nokey":"Atur API key di atas dulu sebelum memakai AI.","err_badkey":"API key tidak berfungsi. Buat key baru lalu tempel.","err_quota":"Batas AI hari ini sudah habis. Coba lagi nanti.","err_net":"Periksa koneksi internetmu.","err_busy":"AI sedang sibuk, coba lagi sebentar lagi.","err_nocaps":"Caption gagal dibuat, coba lagi.","tags_hint":"#️⃣ Salin tagar di bawah lalu tempel saat mengunggah video ke TikTok dan Reels.","tagset_1":"🌥️ Langit mendung & alam","tagset_2":"🖤 Dalam & emosional","tagset_3":"⏳ Perubahan & realita","tagset_4":"🌙 Sunyinya malam","tagset_5":"🔥 Reels viral / TikTok","tagset_6":"💔 Emosional & sedih","tagset_7":"🤲 Islami & doa","tagset_8":"💪 Motivasi & sukses","tagset_9":"📸 Fotografi & vibes","me_title":"➕ Simpan caption buatanmu","me_hint":"📝 Tulis kalimat baru yang terlintas di sini, dan pakai kapan saja nanti.","me_lbl":"✍️ Tulis caption:","me_ph":"Misal: Beberapa orang seperti cerita, enak dibaca tapi tak bisa dimiliki... 🥀","me_save":"💾 Simpan caption","me_saved":"⭐ Caption tersimpanmu ({n})","tag_mine":"⭐ Tulisanku","set_title":"⚙️ Pengaturan","set_lang":"🌐 Bahasa aplikasi:","set_theme":"🌓 Tema:","th_light":"Terang","th_auto":"Otomatis","th_dark":"Gelap","set_accent":"🎨 Warna aksen:","set_backup":"💾 Cadangan","export":"⬇️ Ekspor","import":"⬆️ Impor","set_ai":"🔑 AI Key:","set_ai_none":"Belum diatur","set_ai_manage":"Atur key di tab AI","set_guide":"🧭 Lihat panduan lagi","set_about":"ℹ️ Tentang aplikasi","about_text":"Who —^? Caption Lab · versi {v}. Caption dan key-mu hanya tersimpan di ponsel ini.","ob_lang_t":"Pilih bahasa","ob1_t":"Studio caption & foto","ob1_d":"Salin caption siap pakai, atau taruh di foto lalu percantik dengan filter, font, dan warna. Teks bisa digeser dengan jari.","ob2_t":"AI & tagar","ob2_d":"Tulis topik atau tambahkan foto. AI akan membuat caption, bio, puisi, dan tagar viral dalam bahasamu.","ob3_t":"Aktifkan AI","ob3_d":"AI butuh API key gratis milikmu sendiri. Cukup ketuk satu tombol untuk membuka halaman pembuatan key.","ob_next":"Lanjut","ob_skip":"Lewati","ob_start":"Mulai","ob_setkey":"🔑 Aktifkan AI sekarang","t_copied":"✅ Berhasil disalin!","t_saved_ai":"⭐ Tersimpan (di tab Caption, AI ✨)","t_to_studio":"🎨 Dikirim ke Studio foto!","t_deleted":"🗑️ Dihapus","t_write_first":"⚠️ Tulis sesuatu dulu!","t_cap_saved":"✅ Caption tersimpan!","t_new_caps":"✅ {n} caption baru ditambahkan","t_img_picked":"🖼️ Foto dipilih!","t_img_added":"🖼️ Foto ditambahkan!","t_img_fail":"⚠️ Foto tidak bisa dibuka","t_save_unsupported":"⚠️ Penyimpanan tidak didukung di sini. Tekan lama foto untuk menyimpan.","t_img_make_fail":"⚠️ Foto gagal dibuat","t_img_saved":"✅ Foto tersimpan!","t_save_fail":"⚠️ Gagal menyimpan","t_bk_unavail":"⚠️ Ekspor tidak tersedia di sini","t_bk_saved":"✅ Cadangan tersimpan","t_bk_restored":"✅ Cadangan dipulihkan","t_bk_invalid":"⚠️ File cadangan tidak valid","t_ai_unavail":"⚠️ AI tidak tersedia di sini","t_link_copied":"✅ Tautan disalin","t_key_short":"⚠️ Masukkan API key yang benar","t_key_saved":"✅ Key tersimpan, sekarang AI siap dipakai","t_key_del":"🗑️ Key dihapus"},"ms":{"nav_caps":"Kapsyen","nav_studio":"Studio","nav_ai":"AI","nav_tags":"Tag","nav_me":"Saya","app_sub":"✨ Studio kapsyen & foto estetik","offline":"📡 Tiada internet. AI dan pembukaan pautan tidak tersedia.","copy":"📋 Salin","share":"📤 Kongsi","cancel":"Batal","retry":"🔄 Cuba lagi","loading":"Memuatkan...","generating":"Sedang menjana...","caps_hint":"💡 Salin kapsyen kegemaran anda atau tekan 'Letak pada foto' untuk terus buat hantaran!","cap_day":"☀️ Kapsyen hari ini","use_photo":"🎨 Letak pada foto","search_ph":"🔍 Cari kapsyen (cth: langit, masa, sunyi)...","cat_all":"Semua ✨","cat_mine":"Tulisan saya ⭐","cat_ai":"AI ✨","cat_silence":"Sunyi 🕊️","cat_change":"Perubahan ⏳","cat_sky":"Langit & alam 🌥️","cat_reality":"Realiti 🖤","cat_alone":"Kesunyian diri 🌙","more_ai":"🔄 Lagi kapsyen AI","empty_cat":"😕 Belum ada apa-apa dalam kategori ini.","lib_note":"ℹ️ Kapsyen siap sedia ini dalam bahasa Bengali. AI akan menulis dalam bahasa pilihan anda.","font_btn":"🔤 Fon ({n}): {label}","studio_title":"🎨 Studio foto estetik","studio_hint":"📸 Pilih foto dari galeri 👉 tambah penapis 👉 seret teks dengan jari 👉 simpan di bawah.","choose_photo":"🖼️ Pilih foto dari galeri","filter_lbl":"🎭 Penapis:","flt_moody":"🌫️ Moody","flt_bw":"🖤 Hitam putih","flt_warm":"🌆 Senja","flt_vintage":"📷 Vintaj","flt_cool":"❄️ Sejuk","flt_fade":"🌙 Pudar","flt_none":"✨ Asal","size_lbl":"📐 Saiz:","tcolor_lbl":"🎨 Warna teks:","align_lbl":"↔️ Penjajaran:","align_left":"Kiri","align_center":"Tengah","align_right":"Kanan","bg_lbl":"🌈 Latar belakang:","wm_top":"📍 Tera air: atas","wm_bottom":"📍 Tera air: bawah","cap_text_lbl":"✍️ Teks kapsyen:","tsize_lbl":"🔠 Saiz teks:","pos_lbl":"↕️ Atas-bawah:","dark_lbl":"🌑 Kegelapan:","wm_name_lbl":"🕊️ Nama tera air / ID:","wm_ph":"Cth: Who —^?","ai_from_photo":"🤖 Jana kapsyen AI daripada foto ini","share_img":"📤 Kongsi foto","share_wa":"💬 Kapsyen ke WhatsApp","save_hd":"📥 Simpan foto HD","drag_on":"🖐️ Seret teks dengan jari: hidup","drag_off":"🖐️ Seret teks dengan jari: mati","drag_tip":"Seret jari pada kanvas untuk letak teks di mana-mana. Untuk tatal halaman, sentuh di luar kanvas atau matikan ciri ini.","reset_pos":"↺ Set semula kedudukan","studio_topic":"mengikut suasana foto","ai_title":"🤖 Studio kapsyen AI","ai_hint":"Taip topik kapsyen yang anda mahu, atau tambah foto. AI akan jana kapsyen dan tag tular daripada foto anda.","mode_caption":"✍️ Kapsyen","mode_improve":"✏️ Baiki ayat","mode_translate":"🌐 Terjemahan","mode_poem":"📜 Puisi / Syair","mode_festival":"🎉 Perayaan","mode_bio":"👤 Bio","mode_reply":"💬 Balas komen","mode_title":"🎬 Tajuk video","mode_hook":"🎣 Hook & skrip","mode_plan":"🗓️ Pelan 7 hari","mode_tags":"#️⃣ Hashtag","mode_banglish":"🔤 Banglish","topic_lbl":"📝 Topik / mood / tulisan anda:","topic_ph":"Cth: petang hujan, teringat kawan lama...","style_lbl":"🎭 Gaya:","tone_deep":"Mendalam & estetik","tone_romantic":"Romantik","tone_motiv":"Motivasi","tone_islamic":"Islamik","tone_funny":"Kelakar","tone_sad":"Sedih","pick_img":"Tambah foto (pilihan)","pick_img_done":"✅ Foto dipilih (tukar)","generate":"✨ Jana","from_img":"👁️ Jana kapsyen daripada foto","result":"🤖 Hasil","viral_tags":"🔥 Hashtag tular","copy_tags":"📋 Salin hashtag","ai_tag":"🤖 AI","save":"⭐ Simpan","key_on":"🔑 AI Key aktif ({p})","key_edit":"✏️ Tukar Key","key_del":"🗑️ Padam Key","key_title":"🔑 Aktifkan AI (sekali sahaja)","key_intro":"Untuk guna AI, anda perlukan API key sendiri. Tekan butang di bawah untuk buka halaman penciptaan key. Salin key dan tampal di sini. Key hanya disimpan dalam telefon anda.","key_open":"🔑 Cipta API Key (dibuka dalam pelayar)","key_steps_gemini":"1) Tekan butang, kemudian log masuk dengan akaun Google. 2) Tekan \"Create API key\". 3) Salin key, tampal di bawah, kemudian simpan. Ini percuma, tetapi penggunaan sehari adalah terhad.","key_steps_claude":"1) Tekan butang, kemudian log masuk. 2) Tekan \"Create Key\". 3) Salin key, tampal di bawah, kemudian simpan. Ini perkhidmatan berbayar, jadi anda perlu beli kredit dahulu di Console.","key_paste_lbl":"📋 Tampal Key yang disalin di sini:","key_paste_ph":"Tampal di sini","key_save":"💾 Simpan Key","key_link_note":"Jika butang tidak berfungsi, salin pautan ini dan buka dalam pelayar:","key_copy_link":"📋 Salin pautan","prov_gemini":"Gemini (percuma)","prov_claude":"Claude (berbayar)","err_nokey":"Sila tetapkan API key di atas dahulu sebelum guna AI.","err_badkey":"API key tidak berfungsi. Cipta key baharu dan tampal.","err_quota":"Had AI hari ini telah habis. Cuba lagi nanti.","err_net":"Semak sambungan internet anda.","err_busy":"AI sedang sibuk, cuba lagi sebentar nanti.","err_nocaps":"Kapsyen gagal dijana, cuba lagi.","tags_hint":"#️⃣ Salin hashtag di bawah dan tampal semasa memuat naik video ke TikTok dan Reels.","tagset_1":"🌥️ Langit mendung & alam","tagset_2":"🖤 Mendalam & emosi","tagset_3":"⏳ Perubahan & realiti","tagset_4":"🌙 Sunyi malam","tagset_5":"🔥 Reels tular / TikTok","tagset_6":"💔 Emosi & sedih","tagset_7":"🤲 Islamik & doa","tagset_8":"💪 Motivasi & kejayaan","tagset_9":"📸 Fotografi & vibes","me_title":"➕ Simpan kapsyen sendiri","me_hint":"📝 Catat ayat baharu yang terlintas di sini, dan guna bila-bila masa nanti.","me_lbl":"✍️ Tulis kapsyen:","me_ph":"Cth: Ada orang seperti cerita, indah dibaca tetapi tak boleh dimiliki... 🥀","me_save":"💾 Simpan kapsyen","me_saved":"⭐ Kapsyen tersimpan anda ({n})","tag_mine":"⭐ Tulisan saya","set_title":"⚙️ Tetapan","set_lang":"🌐 Bahasa aplikasi:","set_theme":"🌓 Tema:","th_light":"Cerah","th_auto":"Auto","th_dark":"Gelap","set_accent":"🎨 Warna aksen:","set_backup":"💾 Sandaran","export":"⬇️ Eksport","import":"⬆️ Import","set_ai":"🔑 AI Key:","set_ai_none":"Belum ditetapkan","set_ai_manage":"Tetapkan key di tab AI","set_guide":"🧭 Lihat panduan semula","set_about":"ℹ️ Perihal aplikasi","about_text":"Who —^? Caption Lab · versi {v}. Kapsyen dan key anda hanya disimpan dalam telefon ini.","ob_lang_t":"Pilih bahasa","ob1_t":"Studio kapsyen & foto","ob1_d":"Salin kapsyen siap sedia, atau letak pada foto dan hiaskan dengan penapis, fon dan warna. Teks boleh diseret dengan jari.","ob2_t":"AI & hashtag","ob2_d":"Taip topik atau tambah foto. AI akan jana kapsyen, bio, puisi dan hashtag tular dalam bahasa anda.","ob3_t":"Aktifkan AI","ob3_d":"AI memerlukan API key percuma milik anda sendiri. Tekan satu butang untuk buka halaman penciptaan key.","ob_next":"Seterusnya","ob_skip":"Langkau","ob_start":"Mula","ob_setkey":"🔑 Aktifkan AI sekarang","t_copied":"✅ Berjaya disalin!","t_saved_ai":"⭐ Disimpan (dalam tab Kapsyen, AI ✨)","t_to_studio":"🎨 Dihantar ke Studio foto!","t_deleted":"🗑️ Dipadam","t_write_first":"⚠️ Tulis sesuatu dahulu!","t_cap_saved":"✅ Kapsyen disimpan!","t_new_caps":"✅ {n} kapsyen baharu ditambah","t_img_picked":"🖼️ Foto dipilih!","t_img_added":"🖼️ Foto ditambah!","t_img_fail":"⚠️ Foto tidak dapat dibuka","t_save_unsupported":"⚠️ Penyimpanan tidak disokong di sini. Tekan lama pada foto untuk simpan.","t_img_make_fail":"⚠️ Foto gagal dijana","t_img_saved":"✅ Foto disimpan!","t_save_fail":"⚠️ Gagal menyimpan","t_bk_unavail":"⚠️ Eksport tidak tersedia di sini","t_bk_saved":"✅ Sandaran disimpan","t_bk_restored":"✅ Sandaran dipulihkan","t_bk_invalid":"⚠️ Fail sandaran tidak sah","t_ai_unavail":"⚠️ AI tidak tersedia di sini","t_link_copied":"✅ Pautan disalin","t_key_short":"⚠️ Masukkan API key yang betul","t_key_saved":"✅ Key disimpan, kini AI sedia digunakan","t_key_del":"🗑️ Key dipadam"},"tr":{"nav_caps":"Altyazı","nav_studio":"Stüdyo","nav_ai":"AI","nav_tags":"Etiket","nav_me":"Benim","app_sub":"✨ Estetik altyazı ve fotoğraf stüdyosu","offline":"📡 İnternet yok. AI ve bağlantı açma çalışmayacak.","copy":"📋 Kopyala","share":"📤 Paylaş","cancel":"İptal","retry":"🔄 Tekrar dene","loading":"Yükleniyor...","generating":"Hazırlanıyor...","caps_hint":"💡 Beğendiğin altyazıyı kopyala ya da 'Fotoğrafa yerleştir'e dokunup doğrudan gönderi hazırla!","cap_day":"☀️ Günün altyazısı","use_photo":"🎨 Fotoğrafa yerleştir","search_ph":"🔍 Altyazı ara (örn: gökyüzü, zaman, sessizlik)...","cat_all":"Hepsi ✨","cat_mine":"Yazdıklarım ⭐","cat_ai":"AI ✨","cat_silence":"Sessizlik 🕊️","cat_change":"Değişim ⏳","cat_sky":"Gökyüzü ve doğa 🌥️","cat_reality":"Gerçekler 🖤","cat_alone":"Yalnızlık 🌙","more_ai":"🔄 Daha fazla AI altyazısı","empty_cat":"😕 Bu kategoride henüz bir şey yok.","lib_note":"ℹ️ Hazır altyazılar Bengalce. AI, seçtiğin dilde yazar.","font_btn":"🔤 Yazı tipi ({n}): {label}","studio_title":"🎨 Estetik fotoğraf stüdyosu","studio_hint":"📸 Galeriden fotoğraf seç 👉 filtre uygula 👉 yazıyı parmağınla sürükle 👉 aşağıdan kaydet.","choose_photo":"🖼️ Galeriden fotoğraf seç","filter_lbl":"🎭 Filtre:","flt_moody":"🌫️ Hüzünlü","flt_bw":"🖤 Siyah-beyaz","flt_warm":"🌆 Gün batımı","flt_vintage":"📷 Vintage","flt_cool":"❄️ Soğuk","flt_fade":"🌙 Soluk","flt_none":"✨ Orijinal","size_lbl":"📐 Boyut:","tcolor_lbl":"🎨 Yazı rengi:","align_lbl":"↔️ Hizalama:","align_left":"Sol","align_center":"Orta","align_right":"Sağ","bg_lbl":"🌈 Arka plan:","wm_top":"📍 Filigran: üstte","wm_bottom":"📍 Filigran: altta","cap_text_lbl":"✍️ Altyazı metni:","tsize_lbl":"🔠 Yazı boyutu:","pos_lbl":"↕️ Yukarı-aşağı:","dark_lbl":"🌑 Karartma:","wm_name_lbl":"🕊️ Filigran / kullanıcı adı:","wm_ph":"Örn: Who —^?","ai_from_photo":"🤖 Bu fotoğrafa bakıp AI ile altyazı yaz","share_img":"📤 Fotoğrafı paylaş","share_wa":"💬 WhatsApp'ta altyazı","save_hd":"📥 HD kaydet","drag_on":"🖐️ Yazıyı parmakla taşıma: açık","drag_off":"🖐️ Yazıyı parmakla taşıma: kapalı","drag_tip":"Yazıyı istediğin yere koymak için tuvalde parmağını sürükle. Sayfayı kaydırmak için tuvalin dışından tut ya da bunu kapat.","reset_pos":"↺ Konumu sıfırla","studio_topic":"fotoğraftaki sahneye göre","ai_title":"🤖 AI altyazı stüdyosu","ai_hint":"Altyazı istediğin konuyu yaz ya da fotoğraf ekle. AI fotoğrafa bakıp altyazı ve viral etiketler hazırlar.","mode_caption":"✍️ Altyazı","mode_improve":"✏️ Cümleyi geliştir","mode_translate":"🌐 Çeviri","mode_poem":"📜 Şiir / Şayari","mode_festival":"🎉 Bayram / Kutlama","mode_bio":"👤 Biyografi","mode_reply":"💬 Yoruma yanıt","mode_title":"🎬 Video başlığı","mode_hook":"🎣 Kanca ve senaryo","mode_plan":"🗓️ 7 günlük plan","mode_tags":"#️⃣ Etiketler","mode_banglish":"🔤 Banglish","topic_lbl":"📝 Konu / ruh hali / kendi yazın:","topic_ph":"Örn: yağmurlu bir öğleden sonra, eski bir arkadaşı hatırlamak...","style_lbl":"🎭 Stil:","tone_deep":"Derin ve estetik","tone_romantic":"Romantik","tone_motiv":"Motivasyon","tone_islamic":"İslami","tone_funny":"Komik","tone_sad":"Hüzünlü","pick_img":"Fotoğraf ekle (isteğe bağlı)","pick_img_done":"✅ Fotoğraf seçildi (değiştir)","generate":"✨ Oluştur","from_img":"👁️ Fotoğrafa bakıp altyazı yaz","result":"🤖 Sonuç","viral_tags":"🔥 Viral etiketler","copy_tags":"📋 Etiketleri kopyala","ai_tag":"🤖 AI","save":"⭐ Kaydet","key_on":"🔑 AI Key etkin ({p})","key_edit":"✏️ Key'i değiştir","key_del":"🗑️ Key'i sil","key_title":"🔑 AI'yı etkinleştir (tek seferlik)","key_intro":"AI'yı kullanmak için kendi API key'ine ihtiyacın var. Aşağıdaki düğmeye dokununca key oluşturma sayfası açılır. Key'i kopyalayıp buraya yapıştır. Key yalnızca bu telefonda saklanır.","key_open":"🔑 API Key oluştur (tarayıcıda açılır)","key_steps_gemini":"1) Düğmeye dokun, Google hesabınla giriş yap. 2) \"Create API key\"e dokun. 3) Key'i kopyalayıp aşağıya yapıştır ve kaydet. Ücretsizdir, ancak günlük kullanım sınırlıdır.","key_steps_claude":"1) Düğmeye dokun, giriş yap. 2) \"Create Key\"e dokun. 3) Key'i kopyalayıp aşağıya yapıştır ve kaydet. Ücretli bir hizmettir, önce Console'dan kredi satın almak gerekir.","key_paste_lbl":"📋 Kopyaladığın Key'i buraya yapıştır:","key_paste_ph":"Buraya yapıştır","key_save":"💾 Key'i kaydet","key_link_note":"Düğme çalışmazsa bağlantıyı kopyalayıp tarayıcıda aç:","key_copy_link":"📋 Bağlantıyı kopyala","prov_gemini":"Gemini (ücretsiz)","prov_claude":"Claude (ücretli)","err_nokey":"AI'yı çalıştırmak için önce yukarıdan API key ayarla.","err_badkey":"API key çalışmıyor. Yeni bir key oluşturup yapıştır.","err_quota":"Bugünkü AI limiti doldu. Daha sonra tekrar dene.","err_net":"İnternet bağlantını kontrol et.","err_busy":"AI şu an meşgul, biraz sonra tekrar dene.","err_nocaps":"Altyazı oluşturulamadı, tekrar dene.","tags_hint":"#️⃣ TikTok ve Reels'e video yüklerken aşağıdaki etiketleri kopyalayıp yapıştır.","tagset_1":"🌥️ Bulutlu gökyüzü ve doğa","tagset_2":"🖤 Derin ve duygusal","tagset_3":"⏳ Değişim ve gerçekler","tagset_4":"🌙 Gece sessizliği","tagset_5":"🔥 Viral Reels / TikTok","tagset_6":"💔 Duygusal ve hüzünlü","tagset_7":"🤲 İslami ve dua","tagset_8":"💪 Motivasyon ve başarı","tagset_9":"📸 Fotoğrafçılık ve vibe","me_title":"➕ Kendi altyazını kaydet","me_hint":"📝 Aklına gelen yeni cümleleri buraya yaz, istediğin zaman kullanabilirsin.","me_lbl":"✍️ Altyazını yaz:","me_ph":"Örn: Bazı insanlar hikaye gibi, okumak güzel ama kendine ait olmuyor... 🥀","me_save":"💾 Altyazıyı kaydet","me_saved":"⭐ Kaydettiğin altyazılar ({n})","tag_mine":"⭐ Yazdıklarım","set_title":"⚙️ Ayarlar","set_lang":"🌐 Uygulama dili:","set_theme":"🌓 Tema:","th_light":"Açık","th_auto":"Otomatik","th_dark":"Koyu","set_accent":"🎨 Vurgu rengi:","set_backup":"💾 Yedekleme","export":"⬇️ Dışa aktar","import":"⬆️ İçe aktar","set_ai":"🔑 AI Key:","set_ai_none":"Ayarlanmadı","set_ai_manage":"Key'i AI sekmesinde ayarla","set_guide":"🧭 Rehberi tekrar gör","set_about":"ℹ️ Uygulama hakkında","about_text":"Who —^? Altyazı Lab · sürüm {v}. Altyazıların ve key'in yalnızca bu telefonda saklanır.","ob_lang_t":"Dilini seç","ob1_t":"Altyazı ve fotoğraf stüdyosu","ob1_d":"Hazır altyazıları kopyala ya da fotoğrafa yerleştirip filtre, yazı tipi ve renklerle süsle. Yazıyı parmağınla sürükleyebilirsin.","ob2_t":"AI ve etiketler","ob2_d":"Bir konu yaz ya da fotoğraf ekle. AI senin dilinde altyazı, biyografi, şiir ve viral etiketler hazırlar.","ob3_t":"AI'yı etkinleştir","ob3_d":"AI için kendi ücretsiz API key'ine ihtiyacın var. Tek bir düğmeye dokununca key oluşturma sayfası açılır.","ob_next":"İleri","ob_skip":"Atla","ob_start":"Başlayalım","ob_setkey":"🔑 AI'yı şimdi etkinleştir","t_copied":"✅ Kopyalandı!","t_saved_ai":"⭐ Kaydedildi (Altyazı sekmesinde AI ✨)","t_to_studio":"🎨 Fotoğraf stüdyosuna aktarıldı!","t_deleted":"🗑️ Silindi","t_write_first":"⚠️ Önce bir şey yaz!","t_cap_saved":"✅ Altyazı kaydedildi!","t_new_caps":"✅ {n} yeni altyazı eklendi","t_img_picked":"🖼️ Fotoğraf seçildi!","t_img_added":"🖼️ Fotoğraf eklendi!","t_img_fail":"⚠️ Fotoğraf açılamadı","t_save_unsupported":"⚠️ Burada kaydetme desteklenmiyor. Fotoğrafa uzun basıp kaydet.","t_img_make_fail":"⚠️ Fotoğraf oluşturulamadı","t_img_saved":"✅ Fotoğraf kaydedildi!","t_save_fail":"⚠️ Kaydedilemedi","t_bk_unavail":"⚠️ Burada dışa aktarma kullanılamıyor","t_bk_saved":"✅ Yedek kaydedildi","t_bk_restored":"✅ Yedek geri yüklendi","t_bk_invalid":"⚠️ Yedek dosyası geçerli değil","t_ai_unavail":"⚠️ Burada AI kullanılamıyor","t_link_copied":"✅ Bağlantı kopyalandı","t_key_short":"⚠️ Geçerli bir API key yapıştır","t_key_saved":"✅ Key kaydedildi, artık AI'yı kullanabilirsin","t_key_del":"🗑️ Key silindi"},"es":{"nav_caps":"Frases","nav_studio":"Estudio","nav_ai":"AI","nav_tags":"Hashtags","nav_me":"Mío","app_sub":"✨ Estudio de frases y fotos estéticas","offline":"📡 Sin internet. AI y la apertura de enlaces no funcionarán.","copy":"📋 Copiar","share":"📤 Compartir","cancel":"Cancelar","retry":"🔄 Reintentar","loading":"Cargando...","generating":"Generando...","caps_hint":"💡 Copia la frase que más te guste o toca 'Poner en foto' para crear una publicación al instante.","cap_day":"☀️ Frase del día","use_photo":"🎨 Poner en foto","search_ph":"🔍 Buscar frases (ej.: cielo, tiempo, silencio)...","cat_all":"Todas ✨","cat_mine":"Mis frases ⭐","cat_ai":"AI ✨","cat_silence":"Silencio 🕊️","cat_change":"Cambio ⏳","cat_sky":"Cielo y naturaleza 🌥️","cat_reality":"Realidad 🖤","cat_alone":"Soledad 🌙","more_ai":"🔄 Más frases con AI","empty_cat":"😕 Aún no hay nada en esta categoría.","lib_note":"ℹ️ Las frases ya hechas están en bengalí. AI escribirá en el idioma que elijas.","font_btn":"🔤 Fuente ({n}): {label}","studio_title":"🎨 Estudio de fotos estéticas","studio_hint":"📸 Elige una foto de la galería 👉 aplica un filtro 👉 arrastra el texto con el dedo 👉 guarda abajo.","choose_photo":"🖼️ Elegir foto de la galería","filter_lbl":"🎭 Filtro:","flt_moody":"🌫️ Melancólico","flt_bw":"🖤 Blanco y negro","flt_warm":"🌆 Atardecer","flt_vintage":"📷 Vintage","flt_cool":"❄️ Frío","flt_fade":"🌙 Desvanecido","flt_none":"✨ Original","size_lbl":"📐 Tamaño:","tcolor_lbl":"🎨 Color del texto:","align_lbl":"↔️ Alineación:","align_left":"Izquierda","align_center":"Centro","align_right":"Derecha","bg_lbl":"🌈 Fondo:","wm_top":"📍 Marca de agua: arriba","wm_bottom":"📍 Marca de agua: abajo","cap_text_lbl":"✍️ Texto de la frase:","tsize_lbl":"🔠 Tamaño del texto:","pos_lbl":"↕️ Arriba-abajo:","dark_lbl":"🌑 Oscuridad:","wm_name_lbl":"🕊️ Marca de agua / nombre de usuario:","wm_ph":"Ej.: Who —^?","ai_from_photo":"🤖 Crear frase con AI a partir de esta foto","share_img":"📤 Compartir foto","share_wa":"💬 Frase por WhatsApp","save_hd":"📥 Guardar en HD","drag_on":"🖐️ Mover texto con el dedo: activado","drag_off":"🖐️ Mover texto con el dedo: desactivado","drag_tip":"Arrastra el dedo sobre el lienzo para colocar el texto donde quieras. Para desplazar la página, toca fuera del lienzo o desactiva esto.","reset_pos":"↺ Restablecer posición","studio_topic":"según la escena de la foto","ai_title":"🤖 Estudio de frases con AI","ai_hint":"Escribe sobre qué quieres una frase o agrega una foto. AI mirará la foto y creará frases y hashtags virales.","mode_caption":"✍️ Frase","mode_improve":"✏️ Mejorar texto","mode_translate":"🌐 Traducir","mode_poem":"📜 Poema / Shayari","mode_festival":"🎉 Festividad","mode_bio":"👤 Bio","mode_reply":"💬 Responder comentario","mode_title":"🎬 Título de video","mode_hook":"🎣 Gancho y guion","mode_plan":"🗓️ Plan de 7 días","mode_tags":"#️⃣ Hashtags","mode_banglish":"🔤 Banglish","topic_lbl":"📝 Tema / ánimo / tu propio texto:","topic_ph":"Ej.: una tarde de lluvia, recordar a un viejo amigo...","style_lbl":"🎭 Estilo:","tone_deep":"Profundo y estético","tone_romantic":"Romántico","tone_motiv":"Motivacional","tone_islamic":"Islámico","tone_funny":"Gracioso","tone_sad":"Triste","pick_img":"Agregar foto (opcional)","pick_img_done":"✅ Foto elegida (cambiar)","generate":"✨ Generar","from_img":"👁️ Crear frase a partir de la foto","result":"🤖 Resultado","viral_tags":"🔥 Hashtags virales","copy_tags":"📋 Copiar hashtags","ai_tag":"🤖 AI","save":"⭐ Guardar","key_on":"🔑 AI Key activa ({p})","key_edit":"✏️ Cambiar Key","key_del":"🗑️ Borrar Key","key_title":"🔑 Activar AI (solo una vez)","key_intro":"Para usar AI necesitas tu propia API key. Al tocar el botón de abajo se abrirá la página para crear la key. Cópiala y pégala aquí. La key solo se guarda en este teléfono.","key_open":"🔑 Crear API Key (se abre en el navegador)","key_steps_gemini":"1) Toca el botón e inicia sesión con tu cuenta de Google. 2) Toca \"Create API key\". 3) Copia la key, pégala abajo y guarda. Es gratis, pero con un límite de uso diario.","key_steps_claude":"1) Toca el botón e inicia sesión. 2) Toca \"Create Key\". 3) Copia la key, pégala abajo y guarda. Es un servicio de pago: primero hay que comprar créditos en Console.","key_paste_lbl":"📋 Pega aquí la Key copiada:","key_paste_ph":"Pega aquí","key_save":"💾 Guardar Key","key_link_note":"Si el botón no funciona, copia el enlace y ábrelo en el navegador:","key_copy_link":"📋 Copiar enlace","prov_gemini":"Gemini (gratis)","prov_claude":"Claude (de pago)","err_nokey":"Para usar AI, primero configura la API key arriba.","err_badkey":"La API key no funciona. Crea una nueva y pégala.","err_quota":"Se agotó el límite de AI de hoy. Inténtalo más tarde.","err_net":"Revisa tu conexión a internet.","err_busy":"AI está ocupada, inténtalo en un momento.","err_nocaps":"No se generó la frase, inténtalo de nuevo.","tags_hint":"#️⃣ Al subir videos a TikTok y Reels, copia y pega los hashtags de abajo.","tagset_1":"🌥️ Cielo nublado y naturaleza","tagset_2":"🖤 Profundo y emocional","tagset_3":"⏳ Cambio y realidad","tagset_4":"🌙 Silencio de la noche","tagset_5":"🔥 Reels / TikTok virales","tagset_6":"💔 Emocional y triste","tagset_7":"🤲 Islámico y oración","tagset_8":"💪 Motivación y éxito","tagset_9":"📸 Fotografía y vibra","me_title":"➕ Guarda tu propia frase","me_hint":"📝 Escribe aquí las nuevas líneas que se te ocurran y úsalas cuando quieras.","me_lbl":"✍️ Escribe tu frase:","me_ph":"Ej.: Algunas personas son como un cuento, da gusto leerlas pero no se pueden hacer propias... 🥀","me_save":"💾 Guardar frase","me_saved":"⭐ Tus frases guardadas ({n})","tag_mine":"⭐ Mis frases","set_title":"⚙️ Ajustes","set_lang":"🌐 Idioma de la app:","set_theme":"🌓 Tema:","th_light":"Claro","th_auto":"Auto","th_dark":"Oscuro","set_accent":"🎨 Color de acento:","set_backup":"💾 Copia de seguridad","export":"⬇️ Exportar","import":"⬆️ Importar","set_ai":"🔑 AI Key:","set_ai_none":"No configurada","set_ai_manage":"Configura la key en la pestaña AI","set_guide":"🧭 Ver la guía otra vez","set_about":"ℹ️ Acerca de la app","about_text":"Who —^? Caption Lab · versión {v}. Tus frases y tu key solo se guardan en este teléfono.","ob_lang_t":"Elige tu idioma","ob1_t":"Estudio de frases y fotos","ob1_d":"Copia frases ya hechas o ponlas sobre una foto y decórala con filtros, fuentes y colores. Puedes mover el texto con el dedo.","ob2_t":"AI y hashtags","ob2_d":"Escribe un tema o agrega una foto. AI creará frases, bios, poemas y hashtags virales en tu idioma.","ob3_t":"Activa AI","ob3_d":"Para AI necesitas tu propia API key gratuita. Con tocar un botón se abre la página para crearla.","ob_next":"Siguiente","ob_skip":"Omitir","ob_start":"Empezar","ob_setkey":"🔑 Activar AI ahora","t_copied":"✅ ¡Copiado!","t_saved_ai":"⭐ Guardado (AI ✨ en la pestaña Frases)","t_to_studio":"🎨 ¡Enviado al estudio de fotos!","t_deleted":"🗑️ Eliminado","t_write_first":"⚠️ ¡Primero escribe algo!","t_cap_saved":"✅ ¡Frase guardada!","t_new_caps":"✅ Se agregaron {n} frases nuevas","t_img_picked":"🖼️ ¡Foto elegida!","t_img_added":"🖼️ ¡Foto agregada!","t_img_fail":"⚠️ No se pudo abrir la foto","t_save_unsupported":"⚠️ Aquí no se puede guardar. Mantén presionada la foto para guardarla.","t_img_make_fail":"⚠️ No se pudo crear la foto","t_img_saved":"✅ ¡Foto guardada!","t_save_fail":"⚠️ No se pudo guardar","t_bk_unavail":"⚠️ Aquí no está disponible la exportación","t_bk_saved":"✅ Copia de seguridad guardada","t_bk_restored":"✅ Copia de seguridad restaurada","t_bk_invalid":"⚠️ El archivo de respaldo no es válido","t_ai_unavail":"⚠️ AI no está disponible aquí","t_link_copied":"✅ Enlace copiado","t_key_short":"⚠️ Pega una API key válida","t_key_saved":"✅ Key guardada, ya puedes usar AI","t_key_del":"🗑️ Key borrada"},"fr":{"nav_caps":"Légendes","nav_studio":"Studio","nav_ai":"AI","nav_tags":"Tags","nav_me":"Moi","app_sub":"✨ Légendes esthétiques et studio photo","offline":"📡 Pas d'internet. L'AI et l'ouverture des liens sont indisponibles.","copy":"📋 Copier","share":"📤 Partager","cancel":"Annuler","retry":"🔄 Réessayer","loading":"Chargement...","generating":"Création en cours...","caps_hint":"💡 Copiez la légende qui vous plaît ou touchez « Mettre sur la photo » pour créer un post direct !","cap_day":"☀️ Légende du jour","use_photo":"🎨 Mettre sur la photo","search_ph":"🔍 Chercher une légende (ex : ciel, temps, silence)...","cat_all":"Tout ✨","cat_mine":"Mes textes ⭐","cat_ai":"AI ✨","cat_silence":"Silence 🕊️","cat_change":"Changement ⏳","cat_sky":"Ciel et nature 🌥️","cat_reality":"Réalité 🖤","cat_alone":"Solitude 🌙","more_ai":"🔄 Plus de légendes AI","empty_cat":"😕 Rien dans cette catégorie pour l'instant.","lib_note":"ℹ️ Les légendes prêtes à l'emploi sont en bengali. L'AI écrira dans la langue que vous choisissez.","font_btn":"🔤 Polices ({n}) : {label}","studio_title":"🎨 Studio photo esthétique","studio_hint":"📸 Choisissez une photo dans la galerie 👉 ajoutez un filtre 👉 placez le texte au doigt 👉 enregistrez en bas.","choose_photo":"🖼️ Choisir une photo dans la galerie","filter_lbl":"🎭 Filtre :","flt_moody":"🌫️ Moody","flt_bw":"🖤 Noir et blanc","flt_warm":"🌆 Coucher de soleil","flt_vintage":"📷 Vintage","flt_cool":"❄️ Froid","flt_fade":"🌙 Fondu","flt_none":"✨ Original","size_lbl":"📐 Taille :","tcolor_lbl":"🎨 Couleur du texte :","align_lbl":"↔️ Alignement :","align_left":"Gauche","align_center":"Centre","align_right":"Droite","bg_lbl":"🌈 Arrière-plan :","wm_top":"📍 Filigrane : en haut","wm_bottom":"📍 Filigrane : en bas","cap_text_lbl":"✍️ Texte de la légende :","tsize_lbl":"🔠 Taille du texte :","pos_lbl":"↕️ Haut / bas :","dark_lbl":"🌑 Assombrir :","wm_name_lbl":"🕊️ Filigrane / nom d'utilisateur :","wm_ph":"ex : Who —^?","ai_from_photo":"🤖 Créer une légende AI à partir de cette photo","share_img":"📤 Partager la photo","share_wa":"💬 Légende sur WhatsApp","save_hd":"📥 Enregistrer en HD","drag_on":"🖐️ Déplacer le texte au doigt : activé","drag_off":"🖐️ Déplacer le texte au doigt : désactivé","drag_tip":"Faites glisser le doigt sur le canevas pour placer le texte où vous voulez. Pour faire défiler la page, touchez en dehors du canevas ou désactivez cette option.","reset_pos":"↺ Réinitialiser la position","studio_topic":"selon la scène de la photo","ai_title":"🤖 Studio de légendes AI","ai_hint":"Écrivez le sujet de votre légende ou ajoutez une photo. L'AI regarde la photo et crée des légendes et des hashtags viraux.","mode_caption":"✍️ Légende","mode_improve":"✏️ Améliorer une phrase","mode_translate":"🌐 Traduction","mode_poem":"📜 Poème / Shayari","mode_festival":"🎉 Fête","mode_bio":"👤 Bio","mode_reply":"💬 Réponse à un commentaire","mode_title":"🎬 Titre de vidéo","mode_hook":"🎣 Accroche et script","mode_plan":"🗓️ Plan sur 7 jours","mode_tags":"#️⃣ Hashtags","mode_banglish":"🔤 Banglish","topic_lbl":"📝 Sujet / ambiance / votre texte :","topic_ph":"ex : après-midi pluvieux, penser à un vieil ami...","style_lbl":"🎭 Style :","tone_deep":"Profond et esthétique","tone_romantic":"Romantique","tone_motiv":"Motivation","tone_islamic":"Islamique","tone_funny":"Drôle","tone_sad":"Triste","pick_img":"Ajouter une photo (facultatif)","pick_img_done":"✅ Photo choisie (changer)","generate":"✨ Créer","from_img":"👁️ Créer une légende à partir de la photo","result":"🤖 Résultat","viral_tags":"🔥 Hashtags viraux","copy_tags":"📋 Copier les hashtags","ai_tag":"🤖 AI","save":"⭐ Enregistrer","key_on":"🔑 AI Key activée ({p})","key_edit":"✏️ Changer la Key","key_del":"🗑️ Supprimer la Key","key_title":"🔑 Activer l'AI (une seule fois)","key_intro":"Pour utiliser l'AI, il vous faut votre propre API key. Le bouton ci-dessous ouvre la page de création de la key. Copiez la key et collez-la ici. La key reste uniquement sur ce téléphone.","key_open":"🔑 Créer une API Key (s'ouvre dans le navigateur)","key_steps_gemini":"1) Touchez le bouton et connectez-vous à votre compte Google. 2) Touchez \"Create API key\". 3) Copiez la key, collez-la ci-dessous et enregistrez. C'est gratuit, mais l'usage quotidien est limité.","key_steps_claude":"1) Touchez le bouton et connectez-vous. 2) Touchez \"Create Key\". 3) Copiez la key, collez-la ci-dessous et enregistrez. C'est un service payant : il faut d'abord acheter des crédits dans la Console.","key_paste_lbl":"📋 Collez la Key copiée ici :","key_paste_ph":"Collez ici","key_save":"💾 Enregistrer la Key","key_link_note":"Si le bouton ne marche pas, copiez le lien et ouvrez-le dans le navigateur :","key_copy_link":"📋 Copier le lien","prov_gemini":"Gemini (gratuit)","prov_claude":"Claude (payant)","err_nokey":"Pour utiliser l'AI, ajoutez d'abord une API key ci-dessus.","err_badkey":"L'API key ne fonctionne pas. Créez-en une nouvelle et collez-la.","err_quota":"La limite AI du jour est atteinte. Réessayez plus tard.","err_net":"Vérifiez votre connexion internet.","err_busy":"L'AI est occupée, réessayez dans un instant.","err_nocaps":"Aucune légende créée, réessayez.","tags_hint":"#️⃣ Copiez et collez les hashtags ci-dessous quand vous publiez sur TikTok et Reels.","tagset_1":"🌥️ Ciel nuageux et nature","tagset_2":"🖤 Profond et émotionnel","tagset_3":"⏳ Changement et réalité","tagset_4":"🌙 Silence de la nuit","tagset_5":"🔥 Reels / TikTok viraux","tagset_6":"💔 Émotion et tristesse","tagset_7":"🤲 Islam et invocations","tagset_8":"💪 Motivation et réussite","tagset_9":"📸 Photographie et vibes","me_title":"➕ Enregistrer votre propre légende","me_hint":"📝 Notez ici les nouvelles phrases qui vous viennent, vous pourrez les utiliser plus tard.","me_lbl":"✍️ Écrivez votre légende :","me_ph":"ex : Certaines personnes sont comme des histoires, belles à lire mais impossibles à garder... 🥀","me_save":"💾 Enregistrer la légende","me_saved":"⭐ Vos légendes enregistrées ({n})","tag_mine":"⭐ Mes textes","set_title":"⚙️ Réglages","set_lang":"🌐 Langue de l'app :","set_theme":"🌓 Thème :","th_light":"Clair","th_auto":"Auto","th_dark":"Sombre","set_accent":"🎨 Couleur d'accent :","set_backup":"💾 Sauvegarde","export":"⬇️ Exporter","import":"⬆️ Importer","set_ai":"🔑 AI Key :","set_ai_none":"Non définie","set_ai_manage":"Définissez la key dans l'onglet AI","set_guide":"🧭 Revoir le guide","set_about":"ℹ️ À propos","about_text":"Who —^? Caption Lab · version {v}. Vos légendes et votre key restent uniquement sur ce téléphone.","ob_lang_t":"Choisissez la langue","ob1_t":"Légendes et studio photo","ob1_d":"Copiez une légende prête à l'emploi ou placez-la sur une photo, avec filtres, polices et couleurs. Le texte se déplace au doigt.","ob2_t":"AI et hashtags","ob2_d":"Écrivez un sujet ou ajoutez une photo. L'AI crée dans votre langue des légendes, des bios, des poèmes et des hashtags viraux.","ob3_t":"Activer l'AI","ob3_d":"Pour l'AI, il vous faut votre propre API key gratuite. Un seul bouton ouvre la page de création de la key.","ob_next":"Suivant","ob_skip":"Passer","ob_start":"C'est parti","ob_setkey":"🔑 Activer l'AI maintenant","t_copied":"✅ Copié !","t_saved_ai":"⭐ Enregistré (onglet Légendes, AI ✨)","t_to_studio":"🎨 Envoyé au studio photo !","t_deleted":"🗑️ Supprimé","t_write_first":"⚠️ Écrivez d'abord quelque chose !","t_cap_saved":"✅ Légende enregistrée !","t_new_caps":"✅ {n} nouvelles légendes ajoutées","t_img_picked":"🖼️ Photo choisie !","t_img_added":"🖼️ Photo ajoutée !","t_img_fail":"⚠️ Impossible d'ouvrir la photo","t_save_unsupported":"⚠️ L'enregistrement n'est pas pris en charge ici. Appuyez longuement sur la photo pour l'enregistrer.","t_img_make_fail":"⚠️ La photo n'a pas pu être créée","t_img_saved":"✅ Photo enregistrée !","t_save_fail":"⚠️ Enregistrement impossible","t_bk_unavail":"⚠️ L'export n'est pas disponible ici","t_bk_saved":"✅ Sauvegarde enregistrée","t_bk_restored":"✅ Sauvegarde restaurée","t_bk_invalid":"⚠️ Le fichier de sauvegarde n'est pas valide","t_ai_unavail":"⚠️ L'AI n'est pas disponible ici","t_link_copied":"✅ Lien copié","t_key_short":"⚠️ Collez une API key valide","t_key_saved":"✅ Key enregistrée, vous pouvez utiliser l'AI","t_key_del":"🗑️ Key supprimée"},"pt":{"nav_caps":"Legendas","nav_studio":"Estúdio","nav_ai":"AI","nav_tags":"Tags","nav_me":"Eu","app_sub":"✨ Legendas estéticas e estúdio de fotos","offline":"📡 Sem internet. A AI e a abertura de links ficam indisponíveis.","copy":"📋 Copiar","share":"📤 Compartilhar","cancel":"Cancelar","retry":"🔄 Tentar de novo","loading":"Carregando...","generating":"Criando...","caps_hint":"💡 Copie a legenda que você gostar ou toque em \"Pôr na foto\" para criar um post direto!","cap_day":"☀️ Legenda do dia","use_photo":"🎨 Pôr na foto","search_ph":"🔍 Buscar legenda (ex: céu, tempo, silêncio)...","cat_all":"Tudo ✨","cat_mine":"Meus textos ⭐","cat_ai":"AI ✨","cat_silence":"Silêncio 🕊️","cat_change":"Mudança ⏳","cat_sky":"Céu e natureza 🌥️","cat_reality":"Realidade 🖤","cat_alone":"Solidão 🌙","more_ai":"🔄 Mais legendas AI","empty_cat":"😕 Ainda não há nada nesta categoria.","lib_note":"ℹ️ As legendas prontas estão em bengali. A AI escreve no idioma que você escolher.","font_btn":"🔤 Fontes ({n}): {label}","studio_title":"🎨 Estúdio de fotos estético","studio_hint":"📸 Escolha uma foto da galeria 👉 aplique um filtro 👉 arraste o texto com o dedo 👉 salve embaixo.","choose_photo":"🖼️ Escolher foto da galeria","filter_lbl":"🎭 Filtro:","flt_moody":"🌫️ Moody","flt_bw":"🖤 Preto e branco","flt_warm":"🌆 Pôr do sol","flt_vintage":"📷 Vintage","flt_cool":"❄️ Frio","flt_fade":"🌙 Desbotado","flt_none":"✨ Original","size_lbl":"📐 Tamanho:","tcolor_lbl":"🎨 Cor do texto:","align_lbl":"↔️ Alinhamento:","align_left":"Esquerda","align_center":"Centro","align_right":"Direita","bg_lbl":"🌈 Fundo:","wm_top":"📍 Marca d'água: em cima","wm_bottom":"📍 Marca d'água: embaixo","cap_text_lbl":"✍️ Texto da legenda:","tsize_lbl":"🔠 Tamanho do texto:","pos_lbl":"↕️ Cima / baixo:","dark_lbl":"🌑 Escurecer:","wm_name_lbl":"🕊️ Marca d'água / nome de usuário:","wm_ph":"ex: Who —^?","ai_from_photo":"🤖 Criar legenda AI a partir desta foto","share_img":"📤 Compartilhar foto","share_wa":"💬 Legenda no WhatsApp","save_hd":"📥 Salvar em HD","drag_on":"🖐️ Mover texto com o dedo: ligado","drag_off":"🖐️ Mover texto com o dedo: desligado","drag_tip":"Arraste o dedo no canvas para colocar o texto onde quiser. Para rolar a página, toque fora do canvas ou desligue esta opção.","reset_pos":"↺ Redefinir posição","studio_topic":"de acordo com a cena da foto","ai_title":"🤖 Estúdio de legendas AI","ai_hint":"Escreva o tema da legenda ou envie uma foto. A AI olha a foto e cria legendas e hashtags virais.","mode_caption":"✍️ Legenda","mode_improve":"✏️ Melhorar frase","mode_translate":"🌐 Tradução","mode_poem":"📜 Poema / Shayari","mode_festival":"🎉 Festividade","mode_bio":"👤 Bio","mode_reply":"💬 Resposta a comentário","mode_title":"🎬 Título de vídeo","mode_hook":"🎣 Gancho e roteiro","mode_plan":"🗓️ Plano de 7 dias","mode_tags":"#️⃣ Hashtags","mode_banglish":"🔤 Banglish","topic_lbl":"📝 Tema / clima / seu texto:","topic_ph":"ex: tarde chuvosa, lembrar de um velho amigo...","style_lbl":"🎭 Estilo:","tone_deep":"Profundo e estético","tone_romantic":"Romântico","tone_motiv":"Motivacional","tone_islamic":"Islâmico","tone_funny":"Engraçado","tone_sad":"Triste","pick_img":"Enviar foto (opcional)","pick_img_done":"✅ Foto escolhida (trocar)","generate":"✨ Criar","from_img":"👁️ Criar legenda a partir da foto","result":"🤖 Resultado","viral_tags":"🔥 Hashtags virais","copy_tags":"📋 Copiar hashtags","ai_tag":"🤖 AI","save":"⭐ Salvar","key_on":"🔑 AI Key ativa ({p})","key_edit":"✏️ Trocar Key","key_del":"🗑️ Apagar Key","key_title":"🔑 Ativar a AI (só uma vez)","key_intro":"Para usar a AI, você precisa da sua própria API key. O botão abaixo abre a página para criar a key. Copie a key e cole aqui. A key fica guardada só neste celular.","key_open":"🔑 Criar API Key (abre no navegador)","key_steps_gemini":"1) Toque no botão e entre na sua conta Google. 2) Toque em \"Create API key\". 3) Copie a key, cole abaixo e salve. É grátis, mas o uso diário é limitado.","key_steps_claude":"1) Toque no botão e faça login. 2) Toque em \"Create Key\". 3) Copie a key, cole abaixo e salve. É um serviço pago: antes é preciso comprar créditos no Console.","key_paste_lbl":"📋 Cole aqui a Key copiada:","key_paste_ph":"Cole aqui","key_save":"💾 Salvar Key","key_link_note":"Se o botão não funcionar, copie o link e abra no navegador:","key_copy_link":"📋 Copiar link","prov_gemini":"Gemini (grátis)","prov_claude":"Claude (pago)","err_nokey":"Para usar a AI, configure primeiro uma API key acima.","err_badkey":"A API key não está funcionando. Crie uma nova e cole aqui.","err_quota":"O limite de AI de hoje acabou. Tente de novo mais tarde.","err_net":"Verifique sua conexão com a internet.","err_busy":"A AI está ocupada, tente de novo daqui a pouco.","err_nocaps":"Nenhuma legenda foi criada, tente de novo.","tags_hint":"#️⃣ Copie e cole as hashtags abaixo ao postar no TikTok e nos Reels.","tagset_1":"🌥️ Céu nublado e natureza","tagset_2":"🖤 Profundo e emocional","tagset_3":"⏳ Mudança e realidade","tagset_4":"🌙 Silêncio da noite","tagset_5":"🔥 Reels / TikTok virais","tagset_6":"💔 Emocional e tristeza","tagset_7":"🤲 Islâmico e orações","tagset_8":"💪 Motivação e sucesso","tagset_9":"📸 Fotografia e vibe","me_title":"➕ Salvar sua própria legenda","me_hint":"📝 Anote aqui as frases novas que vierem à cabeça e use quando quiser.","me_lbl":"✍️ Escreva sua legenda:","me_ph":"ex: Algumas pessoas são como histórias, boas de ler, mas impossíveis de ter... 🥀","me_save":"💾 Salvar legenda","me_saved":"⭐ Suas legendas salvas ({n})","tag_mine":"⭐ Meus textos","set_title":"⚙️ Configurações","set_lang":"🌐 Idioma do app:","set_theme":"🌓 Tema:","th_light":"Claro","th_auto":"Auto","th_dark":"Escuro","set_accent":"🎨 Cor de destaque:","set_backup":"💾 Backup","export":"⬇️ Exportar","import":"⬆️ Importar","set_ai":"🔑 AI Key:","set_ai_none":"Não definida","set_ai_manage":"Defina a key na aba AI","set_guide":"🧭 Ver o guia de novo","set_about":"ℹ️ Sobre o app","about_text":"Who —^? Caption Lab · versão {v}. Suas legendas e sua key ficam só neste celular.","ob_lang_t":"Escolha o idioma","ob1_t":"Legendas e estúdio de fotos","ob1_d":"Copie uma legenda pronta ou coloque na foto e decore com filtros, fontes e cores. O texto pode ser arrastado com o dedo.","ob2_t":"AI e hashtags","ob2_d":"Escreva um tema ou envie uma foto. A AI cria no seu idioma legendas, bios, poemas e hashtags virais.","ob3_t":"Ativar a AI","ob3_d":"Para a AI, você precisa da sua própria API key grátis. Um único botão abre a página para criar a key.","ob_next":"Próximo","ob_skip":"Pular","ob_start":"Vamos lá","ob_setkey":"🔑 Ativar a AI agora","t_copied":"✅ Copiado!","t_saved_ai":"⭐ Salvo (aba Legendas, AI ✨)","t_to_studio":"🎨 Enviado para o estúdio de fotos!","t_deleted":"🗑️ Apagado","t_write_first":"⚠️ Escreva algo primeiro!","t_cap_saved":"✅ Legenda salva!","t_new_caps":"✅ {n} novas legendas adicionadas","t_img_picked":"🖼️ Foto escolhida!","t_img_added":"🖼️ Foto adicionada!","t_img_fail":"⚠️ Não foi possível abrir a foto","t_save_unsupported":"⚠️ Salvar não é compatível aqui. Pressione e segure a foto para salvar.","t_img_make_fail":"⚠️ Não foi possível criar a foto","t_img_saved":"✅ Foto salva!","t_save_fail":"⚠️ Não foi possível salvar","t_bk_unavail":"⚠️ A exportação não está disponível aqui","t_bk_saved":"✅ Backup salvo","t_bk_restored":"✅ Backup restaurado","t_bk_invalid":"⚠️ O arquivo de backup é inválido","t_ai_unavail":"⚠️ A AI não está disponível aqui","t_link_copied":"✅ Link copiado","t_key_short":"⚠️ Cole uma API key válida","t_key_saved":"✅ Key salva, agora é só usar a AI","t_key_del":"🗑️ Key apagada"}};
+  const LANGS = [['bn','বাংলা'],['en','English'],['hi','हिन्दी'],['ur','اردو'],['ar','العربية'],['id','Bahasa Indonesia'],['ms','Bahasa Melayu'],['tr','Türkçe'],['es','Español'],['fr','Français'],['pt','Português']];
+  const RTL = ['ar','ur'];
+  const AI_LANG = {bn:'Bengali',en:'English',hi:'Hindi',ur:'Urdu',ar:'Arabic',id:'Indonesian',ms:'Malay',tr:'Turkish',es:'Spanish',fr:'French',pt:'Portuguese'};
+  const store = {
+    get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} }
+  };
+  let lang = store.get('who_lang');
+  if (!I18N[lang]) lang = 'bn';
+  const t = (k, v) => {
+    let s = (I18N[lang] && I18N[lang][k]) || I18N.en[k] || I18N.bn[k] || k;
+    if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]);
+    return s;
+  };
+  function applyLang() {
+    const h = document.documentElement;
+    h.lang = lang; h.dir = RTL.indexOf(lang) >= 0 ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
+    updOnline();
+  }
+  function setLang(c) { if (!I18N[c]) return; lang = c; store.set('who_lang', c); applyLang(); }
+  function updOnline() {
+    const o = $('offline'); if (!o) return;
+    o.textContent = t('offline'); o.hidden = navigator.onLine !== false;
+  }
+  window.addEventListener('online', updOnline); window.addEventListener('offline', updOnline);
   const KEY = 'who_caption_lab_v1';
 
-  // Who—^? প্রোফাইলের স্টাইল অনুযায়ী বাছাইকৃত নান্দনিক ক্যাপশন
+  // Who—^? প্রোফাইলের স্টাইল অনুযায়ী বাছাইকৃত নান্দনিক ক্যাপশন
   const DEFAULT_CAPS = [
-    {cat:'নীরবতা 🕊️', text:'সব কথার উত্তর দিতে নেই,\nকিছু উত্তর সময়ের হাতে ছেড়ে দেওয়াই ভালো। 🕊️'},
-    {cat:'নীরবতা 🕊️', text:'চুপ থাকা মানে হেরে যাওয়া নয়,\nমাঝে মাঝে নীরবতাই সবচেয়ে বড় জবাব। 🖤'},
+    {cat:'নীরবতা 🕊️', text:'সব কথার উত্তর দিতে নেই,\nকিছু উত্তর সময়ের হাতে ছেড়ে দেওয়াই ভালো। 🕊️'},
+    {cat:'নীরবতা 🕊️', text:'চুপ থাকা মানে হেরে যাওয়া নয়,\nমাঝে মাঝে নীরবতাই সবচেয়ে বড় জবাব। 🖤'},
     {cat:'নীরবতা 🕊️', text:'কথা কম বলে দেখো,\nমানুষের আসল রূপ নিজে থেকেই সামনে আসবে। 🙂'},
     {cat:'নীরবতা 🕊️', text:'যে বোঝার সে না বললেও বুঝবে,\nআর যে না বোঝার তাকে হাজার বলেও লাভ নেই। 🥀'},
 
     {cat:'পরিবর্তন ⏳', text:'CHANGE?\nআগে অনেক আবেগ ছিল,\nআর এখন শুধুই বাস্তবতা। 🙂'},
-    {cat:'পরিবর্তন ⏳', text:'সময় মানুষকে বদলায় না,\nসময় শুধু মানুষকে চিনতে শেখায়। ⏳'},
-    {cat:'পরিবর্তন ⏳', text:'একসময় যাদের ছাড়া দিন চলত না,\nআজ তাদের নামটাও মনে পড়ে না। 🖤'},
-    {cat:'পরিবর্তন ⏳', text:'পরিস্থিতি মানুষকে এতটাই শান্ত করে দেয় যে,\nঅভিযোগ করার ইচ্ছাটাও মরে যায়। 🕊️'},
+    {cat:'পরিবর্তন ⏳', text:'সময় মানুষকে বদলায় না,\nসময় শুধু মানুষকে চিনতে শেখায়। ⏳'},
+    {cat:'পরিবর্তন ⏳', text:'একসময় যাদের ছাড়া দিন চলত না,\nআজ তাদের নামটাও মনে পড়ে না। 🖤'},
+    {cat:'পরিবর্তন ⏳', text:'পরিস্থিতি মানুষকে এতটাই শান্ত করে দেয় যে,\nঅভিযোগ করার ইচ্ছাটাও মরে যায়। 🕊️'},
 
-    {cat:'আকাশ ও প্রকৃতি 🌥️', text:'মেঘলা আকাশ আর শান্ত বিকেল,\nমন খারাপের দিনে এর চেয়ে ভালো সঙ্গী আর হয় না। 🌥️'},
-    {cat:'আকাশ ও প্রকৃতি 🌥️', text:'আকাশের বিশালতার দিকে তাকালে বোঝা যায়,\nআমাদের কষ্টগুলো কতটা ক্ষুদ্র। 🕊️'},
-    {cat:'আকাশ ও প্রকৃতি 🌥️', text:'সন্ধ্যা নামার ঠিক আগ মুহূর্তের আকাশটা,\nঅদ্ভুত এক মায়া ছড়িয়ে দেয়। 🌆'},
-    {cat:'আকাশ ও প্রকৃতি 🌥️', text:'কালো মেঘ দেখে ভয় পেয়ো না,\nবৃষ্টির পরের আকাশটা সবসময়ই সুন্দর হয়। 🌧️'},
+    {cat:'আকাশ ও প্রকৃতি 🌥️', text:'মেঘলা আকাশ আর শান্ত বিকেল,\nমন খারাপের দিনে এর চেয়ে ভালো সঙ্গী আর হয় না। 🌥️'},
+    {cat:'আকাশ ও প্রকৃতি 🌥️', text:'আকাশের বিশালতার দিকে তাকালে বোঝা যায়,\nআমাদের কষ্টগুলো কতটা ক্ষুদ্র। 🕊️'},
+    {cat:'আকাশ ও প্রকৃতি 🌥️', text:'সন্ধ্যা নামার ঠিক আগ মুহূর্তের আকাশটা,\nঅদ্ভুত এক মায়া ছড়িয়ে দেয়। 🌆'},
+    {cat:'আকাশ ও প্রকৃতি 🌥️', text:'কালো মেঘ দেখে ভয় পেয়ো না,\nবৃষ্টির পরের আকাশটা সবসময়ই সুন্দর হয়। 🌧️'},
 
-    {cat:'বাস্তবতা 🖤', text:'দুনিয়াটা বড়ই অদ্ভুত,\nএখানে প্রয়োজন ফুরালে প্রিয়জনও অচেনা হয়ে যায়। 🥀'},
-    {cat:'বাস্তবতা 🖤', text:'নিজের ছায়াও অন্ধকারে সাথে থাকে না,\nতাই কারো ওপর অতিরিক্ত ভরসা করো না। 🖤'},
-    {cat:'বাস্তবতা 🖤', text:'হাসিমুখে থাকা মানেই সুখী হওয়া নয়,\nঅনেক কষ্ট লুকানোর সহজ উপায় হলো হাসি। 🙂'},
-    {cat:'বাস্তবতা 🖤', text:'আল্লাহর ওপর ভরসা রাখো,\nসময় বদলাতে খুব বেশি সময় লাগে না। 🤲🕊️'},
+    {cat:'বাস্তবতা 🖤', text:'দুনিয়াটা বড়ই অদ্ভুত,\nএখানে প্রয়োজন ফুরালে প্রিয়জনও অচেনা হয়ে যায়। 🥀'},
+    {cat:'বাস্তবতা 🖤', text:'নিজের ছায়াও অন্ধকারে সাথে থাকে না,\nতাই কারো ওপর অতিরিক্ত ভরসা করো না। 🖤'},
+    {cat:'বাস্তবতা 🖤', text:'হাসিমুখে থাকা মানেই সুখী হওয়া নয়,\nঅনেক কষ্ট লুকানোর সহজ উপায় হলো হাসি। 🙂'},
+    {cat:'বাস্তবতা 🖤', text:'আল্লাহর ওপর ভরসা রাখো,\nসময় বদলাতে খুব বেশি সময় লাগে না। 🤲🕊️'},
 
-    {cat:'একাকীত্ব 🌙', text:'একা চলতে শিখে গেলে,\nকাউকে হারানোর ভয় আর থাকে না। 🌙'},
-    {cat:'একাকীত্ব 🌙', text:'ভিড়ের মাঝেও নিজেকে একা মনে হওয়াটাই,\nজীবনের সবচেয়ে গভীর অনুভূতি। 🖤'},
-    {cat:'একাকীত্ব 🌙', text:'রাতের নিস্তব্ধতা আর হেডফোনের গান,\nদিনের সব ক্লান্তি ভুলিয়ে দেয়। 🎧'},
-    {cat:'একাকীত্ব 🌙', text:'নিজেকে সময় দাও,\nকারণ দিনশেষে তুমিই তোমার একমাত্র আপন। 🕊️'}
+    {cat:'একাকীত্ব 🌙', text:'একা চলতে শিখে গেলে,\nকাউকে হারানোর ভয় আর থাকে না। 🌙'},
+    {cat:'একাকীত্ব 🌙', text:'ভিড়ের মাঝেও নিজেকে একা মনে হওয়াটাই,\nজীবনের সবচেয়ে গভীর অনুভূতি। 🖤'},
+    {cat:'একাকীত্ব 🌙', text:'রাতের নিস্তব্ধতা আর হেডফোনের গান,\nদিনের সব ক্লান্তি ভুলিয়ে দেয়। 🎧'},
+    {cat:'একাকীত্ব 🌙', text:'নিজেকে সময় দাও,\nকারণ দিনশেষে তুমিই তোমার একমাত্র আপন। 🕊️'}
   ];
 
   const TAG_SETS = [
@@ -354,39 +403,39 @@ label.btn{position:relative}
 
   // Studio State
   let st = {
-    text: 'সব কথার উত্তর দিতে নেই,\nকিছু উত্তর সময়ের হাতে ছেড়ে দেওয়াই ভালো। 🕊️',
+    text: 'সব কথার উত্তর দিতে নেই,\nকিছু উত্তর সময়ের হাতে ছেড়ে দেওয়াই ভালো। 🕊️',
     watermark: 'Who —^?',
     filter: 'moody',
     fontSize: 34,
     posY: 48,
     darkness: 35,
     imgObj: null,
-    ratio: '9:16', color: '#f8fafc', align: 'center', bg: 0, wmTop: false
+    ratio: '9:16', color: '#f8fafc', align: 'center', bg: 0, wmTop: false, posX: null, drag: true
   };
 
   const toast = msg => {
-    const t = $('toast');
-    t.textContent = msg;
-    t.hidden = false;
+    const el = $('toast');
+    el.textContent = msg;
+    el.hidden = false;
     clearTimeout(toast.tm);
-    toast.tm = setTimeout(() => t.hidden = true, 2000);
+    toast.tm = setTimeout(() => el.hidden = true, 2200);
   };
 
   const copyText = txt => {
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(txt).then(() => toast('✅ কপি হয়ে গেছে!')).catch(() => fallbackCopy(txt));
+      navigator.clipboard.writeText(txt).then(() => toast(t('t_copied'))).catch(() => fallbackCopy(txt));
     } else fallbackCopy(txt);
   };
   const fallbackCopy = txt => {
     const ta = document.createElement('textarea');
     ta.value = txt; document.body.appendChild(ta); ta.select();
     document.execCommand('copy'); ta.remove();
-    toast('✅ কপি হয়ে গেছে!');
+    toast(t('t_copied'));
   };
 
-  const TONES = ['গভীর ও নান্দনিক','রোমান্টিক','মোটিভেশনাল','ইসলামিক','ফানি','মন খারাপ'];
-  let pickedFile = null;
-  let ai = {mode:'caption', text:'', topic:'', tone:TONES[0], out:[], tags:'', busy:false, err:''};
+  const TONES = ['deep','romantic','motiv','islamic','funny','sad'];
+  let pickedFile = null, lastAct = null;
+  let ai = {mode:'caption', text:'', topic:'', tone:TONES[0], out:[], tags:'', busy:false, err:'', errKind:''};
   let aiCaps = [];
   try { aiCaps = JSON.parse(localStorage.getItem(KEY+'_ai')) || []; } catch(e){ aiCaps = []; }
   const persistAi = () => { try { localStorage.setItem(KEY+'_ai', JSON.stringify(aiCaps.slice(0,300))); } catch(e){} };
@@ -417,8 +466,8 @@ label.btn{position:relative}
   const fontSpec = (i, sz) => { const x = FONTS[i]; return `${x.it?'italic ':''}${x.w} ${sz}px "${x.f}", "Hind Siliguri", sans-serif`; };
   const ensureFont = () => { if (document.fonts && document.fonts.load) document.fonts.load(fontSpec(fi,34),'আমার').then(() => drawCanvas()).catch(() => {}); };
   const renderFonts = () => `
-    <button class="btn alt" data-ftoggle="1">🔤 Font (${FONTS.length}টি): ${FONTS[fi].label} ${showFonts?'▴':'▾'}</button>
-    ${showFonts ? `<div class="fgrid">${FONTS.map((x,i) => `<button class="${fi===i?'on':''}" data-font="${i}"><span style="${fontCss(i)}">আমার বাংলা ক্যাপশন</span><small>${x.label}</small></button>`).join('')}</div>` : ''}`;
+    <button class="btn alt" data-ftoggle="1">${t('font_btn',{n:FONTS.length,label:fontLabel(FONTS[fi])})} ${showFonts?'▴':'▾'}</button>
+    ${showFonts ? `<div class="fgrid">${FONTS.map((x,i) => `<button class="${fi===i?'on':''}" data-font="${i}"><span style="${fontCss(i)}">আমার বাংলা ক্যাপশন</span><small>${fontLabel(x)}</small></button>`).join('')}</div>` : ''}`;
 
   let theme = 'auto';
   try { theme = localStorage.getItem(KEY+'_th') || 'auto'; } catch(e){}
@@ -435,55 +484,46 @@ label.btn{position:relative}
   let acc = 'blue'; try { acc = localStorage.getItem(KEY+'_acc') || 'blue'; } catch(e){}
   const applyAcc = () => { const a = ACC[acc] || ACC.blue; document.documentElement.style.setProperty('--pri2', a[0]); document.documentElement.style.setProperty('--acc', a[1]); };
   const MODES = [
-    ['caption','✍️ Captions',''],
-    ['improve','✏️ Improve my line','Rewrite the input line into 3 better versions: deeper, shorter, and viral-style.'],
-    ['translate','🌐 Translate','Translate the input into English and Hindi, keeping the poetic feel.'],
-    ['poem','📜 Poem / Shayari','Write one 4-line Bengali poem or shayari about the input.'],
-    ['festival','🎉 Festival','Write 5 captions for the festival or occasion named in the input (Eid, Pohela Boishakh, Victory Day, birthday etc).'],
-    ['bio','👤 Bio','Write 4 short Instagram/TikTok bios based on the input.'],
-    ['reply','💬 Comment reply','Write 4 replies (polite, funny, short, witty-but-safe) to the comment in the input.'],
-    ['title','🎬 Video title','Write 5 video titles and one description for the topic in the input.'],
-    ['hook','🎣 Hook & script','Write 3 opening hooks and a 30-second Reels script for the topic.'],
-    ['plan','🗓️ 7-day plan','Make a 7-day content plan (idea + caption angle per day) for the topic.'],
-    ['tags','#️⃣ Hashtags','Give the 15 best hashtags for the topic or caption in the input, mixed Bangla and global.'],
-    ['banglish','🔤 Banglish','Write 5 Banglish (Bengali written in English letters) captions about the input.']
+    ['caption','mode_caption',''],
+    ['improve','mode_improve','Rewrite the input line into 3 better versions: deeper, shorter, and viral-style.'],
+    ['translate','mode_translate','Translate the input into English and Hindi, keeping the poetic feel.'],
+    ['poem','mode_poem','Write one 4-line Bengali poem or shayari about the input.'],
+    ['festival','mode_festival','Write 5 captions for the festival or occasion named in the input (Eid, Pohela Boishakh, Victory Day, birthday etc).'],
+    ['bio','mode_bio','Write 4 short Instagram/TikTok bios based on the input.'],
+    ['reply','mode_reply','Write 4 replies (polite, funny, short, witty-but-safe) to the comment in the input.'],
+    ['title','mode_title','Write 5 video titles and one description for the topic in the input.'],
+    ['hook','mode_hook','Write 3 opening hooks and a 30-second Reels script for the topic.'],
+    ['plan','mode_plan','Make a 7-day content plan (idea + caption angle per day) for the topic.'],
+    ['tags','mode_tags','Give the 15 best hashtags for the topic or caption in the input, mixed Bangla and global.'],
+    ['banglish','mode_banglish','Write 5 Banglish (Bengali written in English letters) captions about the input.']
   ];
   function aiFail(e) {
-    if (e && (e.code === 'no_key' || e.code === 'bad_key')) {
-      keyOpen = true; tab = 'ai';
-      ai.err = e.code === 'bad_key' ? 'API key কাজ করছে না। নতুন key বানিয়ে বসান।' : 'AI চালাতে আগে উপরে API key সেট করুন।';
+    const c = e && e.code;
+    if (c === 'no_key' || c === 'bad_key') {
+      keyOpen = true; tab = 'ai'; ai.errKind = 'key';
+      ai.err = t(c === 'bad_key' ? 'err_badkey' : 'err_nokey');
       window.scrollTo(0, 0); return;
     }
-    ai.err = (e && e.code === 'quota') ? 'আজকের AI সীমা শেষ হয়েছে। পরে আবার চেষ্টা করুন।'
-      : (e && e.code === 'net') ? 'ইন্টারনেট সংযোগ চেক করুন।' : 'AI এখন ব্যস্ত, একটু পরে চেষ্টা করুন।';
+    ai.errKind = (c === 'quota' || c === 'net') ? c : 'other';
+    ai.err = t(c === 'quota' ? 'err_quota' : c === 'net' ? 'err_net' : 'err_busy');
   }
   async function aiTextRun() {
     let sm = null;
     try { sm = window.claude ? await window.claude.use('sample') : null; } catch(_) {}
-    if (!sm) { toast('⚠️ AI not available here'); return; }
+    if (!sm) { toast(t('t_ai_unavail')); return; }
     const m = MODES.find(x => x[0] === ai.mode);
     ai.busy = true; ai.err = ''; render();
     try {
       const opt = { cache: false }; if (pickedFile) opt.images = [pickedFile];
-      const r = await sm(`You are a Bengali social media expert. Task: ${m[2]}\nInput: ${ai.topic || '(none)'}\nStyle: ${ai.tone}\nReply in Bengali unless the task says otherwise. Output only the result, no preface.`, opt);
+      const r = await sm(`You are a Bengali social media expert. Task: ${m[2]}\nInput: ${ai.topic || '(none)'}\nStyle: ${TONE_EN[ai.tone]}\nReply in ${AI_LANG[lang]} unless the task says otherwise. Output only the result, no preface.`, opt);
       ai.text = String(r.text).trim();
     } catch (e) { aiFail(e); }
     ai.busy = false; render();
   }
-  async function shareImage() {
-    const cv = $('cv'); if (!cv) return;
-    cv.toBlob(async b => {
-      try {
-        const f = new File([b], 'caption.png', {type:'image/png'});
-        if (navigator.canShare && navigator.canShare({files:[f]})) await navigator.share({files:[f], text: st.text});
-        else await saveImage();
-      } catch (e) { if (!e || e.name !== 'AbortError') saveImage(); }
-    }, 'image/png');
-  }
   async function exportBackup() {
     let dl = null; try { dl = window.claude ? await window.claude.use('downloads') : null; } catch(_) {}
-    if (!dl) { toast('⚠️ Export not available here'); return; }
-    try { await dl.save({filename:'caption-lab-backup.json', data: JSON.stringify({custom:customCaps, ai:aiCaps})}); toast('✅ Backup saved'); } catch(e) { if (!e || e.code !== 'declined') toast('⚠️ Could not save'); }
+    if (!dl) { toast(t('t_bk_unavail')); return; }
+    try { await dl.save({filename:'caption-lab-backup.json', data: JSON.stringify({custom:customCaps, ai:aiCaps})}); toast(t('t_bk_saved')); } catch(e) { if (!e || e.code !== 'declined') toast(t('t_save_fail')); }
   }
   function importBackup(f) {
     if (!f) return;
@@ -493,26 +533,26 @@ label.btn{position:relative}
         const d = JSON.parse(rd.result), seen = new Set([...customCaps, ...aiCaps].map(c => c.text));
         (d.custom || []).forEach(c => { if (c && c.text && !seen.has(c.text)) { customCaps.push(c); seen.add(c.text); } });
         (d.ai || []).forEach(c => { if (c && c.text && !seen.has(c.text)) { aiCaps.push(c); seen.add(c.text); } });
-        persist(); persistAi(); render(); toast('✅ Backup restored');
-      } catch(_) { toast('⚠️ Invalid backup file'); }
+        persist(); persistAi(); render(); toast(t('t_bk_restored'));
+      } catch(_) { toast(t('t_bk_invalid')); }
     };
     rd.readAsText(f);
   }
 
   const allCaps = () => [...customCaps, ...aiCaps, ...DEFAULT_CAPS];
-  const esc = t => String(t).replace(/</g,'&lt;');
+  const esc = x => String(x).replace(/</g,'&lt;');
 
   async function aiRun(o) {
     let sm = null;
     try { sm = window.claude ? await window.claude.use('sample') : null; } catch(_) {}
-    if (!sm) { toast('⚠️ AI এখানে চালু নেই'); return null; }
+    if (!sm) { toast(t('t_ai_unavail')); return null; }
     ai.busy = true; ai.err = ''; render();
     const useImg = !!(o.img && pickedFile);
-    const prompt = `তুমি একজন দক্ষ বাংলা সোশ্যাল মিডিয়া ক্যাপশন লেখক (TikTok/Reels/Facebook)।
-${useImg ? 'সংযুক্ত ছবিটি ভালো করে দেখো এবং তার মুড, রঙ ও দৃশ্য অনুযায়ী ক্যাপশন লেখো।' : ''}
-বিষয়/মুড: ${o.topic || 'নিজের মতো বেছে নাও'}
-স্টাইল: ${o.tone}
-নিয়ম: ঠিক ${o.n}টি আলাদা, নতুন, নান্দনিক বাংলা ক্যাপশন লেখো। প্রতিটি ২ লাইনের (লাইনের মাঝে নতুন লাইন), শেষে ১টি ইমোজি, কপি করা বা পরিচিত উক্তি নয়। প্রতিটি ক্যাপশন একলা '###' লাইন দিয়ে আলাদা করো। সবশেষে 'TAGS:' লিখে ১২টি বর্তমানে ভাইরাল হ্যাশট্যাগ (বাংলা-সংশ্লিষ্ট ও গ্লোবাল মিলিয়ে) স্পেস দিয়ে লেখো। এর বাইরে কিছু লিখবে না।`;
+    const prompt = `You are an expert social media caption writer (TikTok/Reels/Facebook).
+${useImg ? 'Look carefully at the attached image and write captions that match its mood, colours and scene.' : ''}
+Topic/mood: ${o.topic || 'your own choice'}
+Style: ${o.tone}
+Rules: Write exactly ${o.n} different, new, aesthetic captions in ${AI_LANG[lang]}. Each caption has 2 lines (a line break between them), ends with 1 emoji, and is not a copied or famous quote. Separate captions with a line containing only '###'. At the very end write 'TAGS:' followed by 12 currently viral hashtags (a mix of local and global) separated by spaces. Write nothing else.`;
     let res = null;
     try {
       const opt = { cache: false };
@@ -521,7 +561,7 @@ ${useImg ? 'সংযুক্ত ছবিটি ভালো করে দে�
       const parts = String(r.text).split(/TAGS:/i);
       const caps = parts[0].split('###').map(x => x.trim()).filter(x => x.length > 5);
       res = { caps, tags: (parts[1] || '').trim() };
-      if (!caps.length) { ai.err = 'ক্যাপশন তৈরি হয়নি, আবার চেষ্টা করুন'; res = null; }
+      if (!caps.length) { ai.err = t('err_nocaps'); ai.errKind = 'other'; res = null; }
     } catch (e) {
       aiFail(e);
     }
@@ -529,179 +569,244 @@ ${useImg ? 'সংযুক্ত ছবিটি ভালো করে দে�
     return res;
   }
 
+  const attr = s => esc(s).replace(/"/g, '&quot;');
+  const KEYMAP = {'সব ✨':'cat_all','আমার লেখা ⭐':'cat_mine','AI ✨':'cat_ai','নীরবতা 🕊️':'cat_silence','পরিবর্তন ⏳':'cat_change','আকাশ ও প্রকৃতি 🌥️':'cat_sky','বাস্তবতা 🖤':'cat_reality','একাকীত্ব 🌙':'cat_alone'};
+  const catLabel = c => KEYMAP[c] ? t(KEYMAP[c]) : c;
+  const CAT_EN = {'নীরবতা 🕊️':'silence','পরিবর্তন ⏳':'change','আকাশ ও প্রকৃতি 🌥️':'sky and nature','বাস্তবতা 🖤':'reality','একাকীত্ব 🌙':'loneliness'};
+  const TONE_EN = {deep:'deep and aesthetic',romantic:'romantic',motiv:'motivational',islamic:'Islamic',funny:'funny',sad:'sad and heartbroken'};
+  const VERSION = '3.0';
+  const fontLabel = x => lang === 'bn' ? x.label : x.f + ' ' + x.w + (x.it ? ' Italic' : '') + (x.fx === 'glow' ? ' · Glow' : x.fx === 'outline' ? ' · Outline' : '');
+
+  // ---------- links & sharing ----------
+  function capP() { return (window.Capacitor && window.Capacitor.Plugins) || null; }
+  function isNative() { try { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (_) { return false; } }
+  function openUrl(url) {
+    const P = capP();
+    if (isNative() && P && P.Browser) {
+      try { P.Browser.open({ url }).catch(() => window.open(url, '_blank')); return; } catch (_) {}
+    }
+    window.open(url, '_blank');
+  }
+  function shareText2(txt) { openUrl('https://wa.me/?text=' + encodeURIComponent(txt)); }
+  async function shareText(txt) {
+    try {
+      const P = capP();
+      if (isNative() && P && P.Share) { await P.Share.share({ text: txt }); return; }
+      if (navigator.share) { await navigator.share({ text: txt }); return; }
+    } catch (e) { if (e && (e.name === 'AbortError' || /cancel/i.test(e.message || ''))) return; }
+    openUrl('https://wa.me/?text=' + encodeURIComponent(txt));
+  }
+  async function shareImage() {
+    const cv = $('cv'); if (!cv) return;
+    const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    if (!blob) { toast(t('t_img_make_fail')); return; }
+    try {
+      const P = capP();
+      if (isNative() && P && P.Filesystem && P.Share) {
+        const b64 = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.readAsDataURL(blob); });
+        const w = await P.Filesystem.writeFile({ path: 'caption-' + Date.now() + '.png', data: b64, directory: 'CACHE' });
+        await P.Share.share({ files: [w.uri], text: st.text });
+        return;
+      }
+      const f = new File([blob], 'caption.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: st.text }); return; }
+    } catch (e) { if (e && (e.name === 'AbortError' || /cancel/i.test(e.message || ''))) return; }
+    saveImage();
+  }
+
+  // ---------- AI key card ----------
   function keyCard() {
     const W = window.WHOAI, k = W.get(), P = W.providers;
+    const pn = id => t('prov_' + id);
     if (k.key && !keyOpen) {
-      return `<div class="card"><div class="hint">🔑 AI Key চালু আছে (${P[k.provider].name})</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mini" data-keyedit="1">✏️ Key বদলান</button><button class="mini" data-keydel="1">🗑️ Key মুছুন</button></div></div>`;
+      return `<div class="card"><div class="hint">${t('key_on', {p: pn(k.provider)})}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mini" data-keyedit="1">${t('key_edit')}</button><button class="mini" data-keydel="1">${t('key_del')}</button></div></div>`;
     }
-    const steps = kprov === 'claude'
-      ? '১) বাটনে চাপুন, লগইন করুন। ২) "Create Key" চাপুন। ৩) key কপি করে নিচে বসিয়ে সেভ করুন। এটা পেইড সার্ভিস, Console-এ আগে ক্রেডিট কিনতে হয়।'
-      : '১) বাটনে চাপুন, Google অ্যাকাউন্টে লগইন করুন। ২) "Create API key" চাপুন। ৩) key কপি করে নিচে বসিয়ে সেভ করুন। এটা ফ্রি, তবে দিনে সীমিত ব্যবহার করা যায়।';
+    const url = P[kprov].url;
     return `<div class="card">
-      <h2>🔑 AI চালু করুন (একবারের কাজ)</h2>
-      <div class="hint">AI ব্যবহার করতে আপনার নিজের একটা API key লাগবে। নিচের বাটনে চাপলে Chrome-এ key বানানোর পেজ খুলবে। key কপি করে এখানে বসান। key শুধু আপনার এই ফোনেই থাকবে।</div>
-      <div class="chips">${Object.keys(P).map(id => `<button class="${kprov===id?'on':''}" data-kprov="${id}">${P[id].name}</button>`).join('')}</div>
-      <a class="btn" data-keyopen="1" href="${P[kprov].url}" target="_blank" rel="noopener" style="display:flex;justify-content:center;align-items:center;text-decoration:none">🔑 Chrome-এ API Key বানান</a>
-      <div class="hint">${steps}</div>
-      <label>📋 কপি করা Key এখানে বসান:</label>
-      <input id="key-input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="এখানে paste করুন" value="${esc(keyDraft).replace(/"/g,'&quot;')}">
-      <button class="btn ok" data-keysave="1">💾 Key সেভ করুন</button>
-      ${k.key ? '<button class="btn alt" data-keycancel="1">বাতিল</button>' : ''}
+      <h2>${t('key_title')}</h2>
+      <div class="hint">${t('key_intro')}</div>
+      <div class="chips">${Object.keys(P).map(id => `<button class="${kprov===id?'on':''}" data-kprov="${id}">${pn(id)}</button>`).join('')}</div>
+      <a class="btn" data-keyopen="1" href="${url}" target="_blank" rel="noopener" style="display:flex;justify-content:center;align-items:center;text-decoration:none">${t('key_open')}</a>
+      <div class="hint">${t(kprov === 'claude' ? 'key_steps_claude' : 'key_steps_gemini')}</div>
+      <div class="hint" style="word-break:break-all">${t('key_link_note')} <b dir="ltr">${url}</b> <button class="mini" data-keylink="${url}">${t('key_copy_link')}</button></div>
+      <label>${t('key_paste_lbl')}</label>
+      <input id="key-input" type="password" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${attr(t('key_paste_ph'))}" value="${attr(keyDraft)}">
+      <button class="btn ok" data-keysave="1">${t('key_save')}</button>
+      ${k.key ? `<button class="btn alt" data-keycancel="1">${t('cancel')}</button>` : ''}
     </div>`;
   }
 
+  // ---------- AI tab ----------
   function renderAI() {
+    const errHtml = ai.err ? `<div class="hint" style="border-color:#f87171">⚠️ ${ai.err} ${ai.errKind === 'other' ? `<button class="mini" data-retry="1">${t('retry')}</button>` : ''}</div>` : '';
+    const skel = ai.busy ? '<div class="skel"></div><div class="skel"></div><div class="skel"></div>' : '';
     return keyCard() + `
       <div class="card">
-        <h2>🤖 AI Caption Studio</h2>
-        <div class="hint">যা নিয়ে ক্যাপশন চান লিখুন, অথবা ছবি দিন — AI ছবিটা দেখে ক্যাপশন ও ভাইরাল হ্যাশট্যাগ বানিয়ে দেবে।</div>
-        <div class="chips">${MODES.map(m => `<button class="${ai.mode===m[0]?'on':''}" data-mode="${m[0]}">${m[1]}</button>`).join('')}</div>
-        <label>📝 Topic / mood / your text:</label>
-        <textarea id="ai-topic" rows="3" placeholder="যেমন: বৃষ্টির বিকেল, পুরনো বন্ধুর কথা মনে পড়া...">${esc(ai.topic)}</textarea>
-        <label>🎭 স্টাইল:</label>
-        <div class="chips">${TONES.map(t => `<button class="${ai.tone===t?'on':''}" data-tone="${t}">${t}</button>`).join('')}</div>
-        <label class="btn alt" style="cursor:pointer">🖼️ ${pickedFile ? '✅ ছবি বাছা হয়েছে (বদলান)' : 'ছবি দিন (ঐচ্ছিক)'}
+        <h2>${t('ai_title')}</h2>
+        <div class="hint">${t('ai_hint')}</div>
+        <div class="chips">${MODES.map(m => `<button class="${ai.mode===m[0]?'on':''}" data-mode="${m[0]}">${t(m[1])}</button>`).join('')}</div>
+        <label>${t('topic_lbl')}</label>
+        <textarea id="ai-topic" rows="3" placeholder="${attr(t('topic_ph'))}">${esc(ai.topic)}</textarea>
+        <label>${t('style_lbl')}</label>
+        <div class="chips">${TONES.map(x => `<button class="${ai.tone===x?'on':''}" data-tone="${x}">${t('tone_' + x)}</button>`).join('')}</div>
+        <label class="btn alt" style="cursor:pointer">🖼️ ${pickedFile ? t('pick_img_done') : t('pick_img')}
           <input id="ai-img" class="fileinput" type="file" accept="image/*">
         </label>
-        <button class="btn" data-gen="1" ${ai.busy?'disabled':''}>${ai.busy?'<span class="spin">⏳</span> Generating...':'✨ Generate'}</button>
-        ${pickedFile ? '<button class="btn alt" data-gen="img">👁️ ছবি দেখে ক্যাপশন বানাও</button>' : ''}
-        ${ai.err ? `<div class="hint" style="border-color:#f87171">⚠️ ${ai.err}</div>` : ''}
+        <button class="btn" data-gen="1" ${ai.busy?'disabled':''}>${ai.busy ? `<span class="spin">⏳</span> ${t('generating')}` : t('generate')}</button>
+        ${pickedFile ? `<button class="btn alt" data-gen="img">${t('from_img')}</button>` : ''}
+        ${errHtml}
       </div>
-      ${ai.text ? `<div class="card"><h2>🤖 Result</h2><div class="cap-txt" style="font-size:15px">${esc(ai.text)}</div><button class="btn alt" data-copy="${encodeURIComponent(ai.text)}">📋 Copy</button></div>` : ''}
-      ${ai.out.map((t,i) => `
+      ${skel}
+      ${ai.text ? `<div class="card"><h2>${t('result')}</h2><div class="cap-txt" style="font-size:15px">${esc(ai.text)}</div><div class="cap-act"><button class="mini" data-copy="${encodeURIComponent(ai.text)}">${t('copy')}</button><button class="mini" data-sharetxt="${encodeURIComponent(ai.text)}">${t('share')}</button></div></div>` : ''}
+      ${ai.out.map((x,i) => `
         <div class="cap">
-          <span class="cap-tag">🤖 AI</span>
-          <div class="cap-txt" style="${fontCss(fi)}">${esc(t)}</div>
+          <span class="cap-tag">${t('ai_tag')}</span>
+          <div class="cap-txt" style="${fontCss(fi)}">${esc(x)}</div>
           <div class="cap-act">
-            <button class="mini" data-copy="${encodeURIComponent(t)}">📋 Copy</button>
-            <button class="mini primary" data-use="${encodeURIComponent(t)}">🎨 Photo</button>
-            <button class="mini" data-save="${i}">⭐ Save</button>
+            <button class="mini" data-copy="${encodeURIComponent(x)}">${t('copy')}</button>
+            <button class="mini primary" data-use="${encodeURIComponent(x)}">${t('use_photo')}</button>
+            <button class="mini" data-sharetxt="${encodeURIComponent(x)}">${t('share')}</button>
+            <button class="mini" data-save="${i}">${t('save')}</button>
           </div>
         </div>`).join('')}
-      ${ai.tags ? `<div class="card"><h2>🔥 ভাইরাল হ্যাশট্যাগ</h2><div class="tg">${esc(ai.tags)}</div>
-        <button class="btn alt" data-copy="${encodeURIComponent(ai.tags)}">📋 Copy hashtags</button></div>` : ''}
+      ${ai.tags ? `<div class="card"><h2>${t('viral_tags')}</h2><div class="tg">${esc(ai.tags)}</div>
+        <button class="btn alt" data-copy="${encodeURIComponent(ai.tags)}">${t('copy_tags')}</button></div>` : ''}
     `;
   }
 
+  // ---------- Captions tab ----------
   function renderCaps() {
-    const cats = ['সব ✨', 'আমার লেখা ⭐', 'AI ✨', 'নীরবতা 🕊️', 'পরিবর্তন ⏳', 'আকাশ ও প্রকৃতি 🌥️', 'বাস্তবতা 🖤', 'একাকীত্ব 🌙'];
+    const ids = ['সব ✨', 'আমার লেখা ⭐', 'AI ✨', 'নীরবতা 🕊️', 'পরিবর্তন ⏳', 'আকাশ ও প্রকৃতি 🌥️', 'বাস্তবতা 🖤', 'একাকীত্ব 🌙'];
     const list = allCaps().filter(c => {
       const matchCat = cat === 'সব ✨' || (cat === 'আমার লেখা ⭐' ? c.custom : c.cat === cat);
       const matchQ = !search || c.text.toLowerCase().includes(search.toLowerCase());
       return matchCat && matchQ;
     });
-
+    const day = DEFAULT_CAPS[Math.floor(Date.now() / 864e5) % DEFAULT_CAPS.length];
+    const acts = txt => `<button class="mini" data-copy="${encodeURIComponent(txt)}">${t('copy')}</button><button class="mini primary" data-use="${encodeURIComponent(txt)}">${t('use_photo')}</button><button class="mini" data-sharetxt="${encodeURIComponent(txt)}">${t('share')}</button>`;
     return `
-      <div class="hint">💡 পছন্দমতো ক্যাপশন <b>📋 Copy</b> করুন অথবা সরাসরি <b>🎨 Use in photo</b> বাটনে চাপ দিয়ে পোস্ট বানান!</div>
-      ${(() => { const d = DEFAULT_CAPS[Math.floor(Date.now()/864e5) % DEFAULT_CAPS.length]; return `<div class="card"><h2>☀️ Caption of the day</h2><div class="cap-txt" style="${fontCss(fi)}">${esc(d.text)}</div><div class="cap-act"><button class="mini" data-copy="${encodeURIComponent(d.text)}">📋 Copy</button><button class="mini primary" data-use="${encodeURIComponent(d.text)}">🎨 Use in photo</button></div></div>`; })()}
+      <div class="hint">${t('caps_hint')}</div>
+      <div class="card"><h2>${t('cap_day')}</h2><div class="cap-txt" style="${fontCss(fi)}">${esc(day.text)}</div><div class="cap-act">${acts(day.text)}</div></div>
       ${renderFonts()}
-      <input id="q" placeholder="🔍 ক্যাপশন খুঁজুন (যেমন: আকাশ, সময়, নীরবতা)..." value="${search.replace(/"/g,'&quot;')}">
+      <input id="q" placeholder="${attr(t('search_ph'))}" value="${search.replace(/"/g,'&quot;')}">
       <div class="chips">
-        ${cats.map(c => `<button class="${cat===c?'on':''}" data-cat="${c}">${c}</button>`).join('')}
+        ${ids.map(c => `<button class="${cat===c?'on':''}" data-cat="${c}">${catLabel(c)}</button>`).join('')}
       </div>
-      <button class="btn alt" data-more="1" ${ai.busy?'disabled':''}>${ai.busy?'<span class="spin">⏳</span> Loading...':'🔄 More AI captions'}</button>
-      ${list.length ? list.map((c, idx) => `
+      <button class="btn alt" data-more="1" ${ai.busy?'disabled':''}>${ai.busy ? `<span class="spin">⏳</span> ${t('loading')}` : t('more_ai')}</button>
+      ${list.length ? list.map(c => `
         <div class="cap">
-          <span class="cap-tag">${c.custom ? '⭐ আমার লেখা' : c.cat}</span>
+          <span class="cap-tag">${c.custom ? t('tag_mine') : catLabel(c.cat)}</span>
           <div class="cap-txt" style="${fontCss(fi)}">${esc(c.text)}</div>
-          <div class="cap-act">
-            <button class="mini" data-copy="${encodeURIComponent(c.text)}">📋 Copy</button>
-            <button class="mini primary" data-use="${encodeURIComponent(c.text)}">🎨 Use in photo</button>
-          </div>
+          <div class="cap-act">${acts(c.text)}</div>
         </div>
-      `).join('') : '<div class="card"><p style="color:var(--mu);text-align:center">😕 এই ক্যাটাগরিতে এখনো কিছু নেই।</p></div>'}
+      `).join('') : `<div class="card"><p style="color:var(--mu);text-align:center">${t('empty_cat')}</p></div>`}
+      <div class="hint" style="font-size:12px">${t('lib_note')}</div>
     `;
   }
 
+  // ---------- Studio tab ----------
   function renderStudio() {
-    const filters = [['moody','🌫️ Moody'],['bw','🖤 B&W'],['warm','🌆 Sunset'],['vintage','📷 Vintage'],['cool','❄️ Cool'],['fade','🌙 Fade'],['none','✨ Original']];
+    const filters = [['moody','flt_moody'],['bw','flt_bw'],['warm','flt_warm'],['vintage','flt_vintage'],['cool','flt_cool'],['fade','flt_fade'],['none','flt_none']];
+    const alignKeys = {left:'align_left', center:'align_center', right:'align_right'};
     return `
       <div class="card">
-        <h2>🎨 Aesthetic Photo Studio</h2>
-        <div class="hint">📸 প্রথমে গ্যালারি থেকে আকাশ বা প্রকৃতির ছবি বাছুন 👉 ফিল্টার দিন 👉 নিচে <b>📥 সেভ করুন</b> চাপুন।</div>
+        <h2>${t('studio_title')}</h2>
+        <div class="hint">${t('studio_hint')}</div>
 
         <label class="btn alt" style="cursor:pointer">
-          🖼️ Choose photo from gallery
+          ${t('choose_photo')}
           <input id="img-in" class="fileinput" type="file" accept="image/*">
         </label>
 
         <div class="preview-wrap">
-          <canvas id="cv" width="720" height="1280"></canvas>
+          <canvas id="cv" class="${st.drag ? 'drag' : ''}" width="720" height="1280"></canvas>
         </div>
+        <div class="two">
+          <button class="btn alt" data-dragtoggle="1">${t(st.drag ? 'drag_on' : 'drag_off')}</button>
+          <button class="btn alt" data-resetpos="1">${t('reset_pos')}</button>
+        </div>
+        ${st.drag ? `<div class="hint">${t('drag_tip')}</div>` : ''}
 
-        <label>🎭 Filter:</label>
+        <label>${t('filter_lbl')}</label>
         <div class="chips">
-          ${filters.map(f => `<button class="${st.filter===f[0]?'on':''}" data-flt="${f[0]}">${f[1]}</button>`).join('')}
+          ${filters.map(f => `<button class="${st.filter===f[0]?'on':''}" data-flt="${f[0]}">${t(f[1])}</button>`).join('')}
         </div>
 
         ${renderFonts()}
-        <label>📐 Size:</label>
+        <label>${t('size_lbl')}</label>
         <div class="chips">${Object.keys(RATIOS).map(r => `<button class="${st.ratio===r?'on':''}" data-ratio="${r}">${r}</button>`).join('')}</div>
-        <label>🎨 Text color:</label>
+        <label>${t('tcolor_lbl')}</label>
         <div class="chips">${['#f8fafc','#fde68a','#93c5fd','#fda4af','#86efac','#111827'].map(c => `<button data-color="${c}" style="min-width:46px;background:${c}${st.color===c?';outline:3px solid var(--pri2);outline-offset:2px':''}">&nbsp;</button>`).join('')}</div>
-        <label>↔️ Align:</label>
-        <div class="chips">${['left','center','right'].map(a => `<button class="${st.align===a?'on':''}" data-align="${a}">${a}</button>`).join('')}</div>
-        ${st.imgObj ? '' : `<label>🌈 Background:</label><div class="chips">${GRADS.map((g,i) => `<button data-bg="${i}" style="min-width:46px;background:linear-gradient(135deg,${g[0]},${g[1]})${st.bg===i?';outline:3px solid var(--pri2);outline-offset:2px':''}">&nbsp;</button>`).join('')}</div>`}
-        <button class="btn alt" data-wmpos="1">📍 Watermark: ${st.wmTop?'top':'bottom'}</button>
-        <label>✍️ Caption text:</label>
+        <label>${t('align_lbl')}</label>
+        <div class="chips">${['left','center','right'].map(a => `<button class="${st.align===a?'on':''}" data-align="${a}">${t(alignKeys[a])}</button>`).join('')}</div>
+        ${st.imgObj ? '' : `<label>${t('bg_lbl')}</label><div class="chips">${GRADS.map((g,i) => `<button data-bg="${i}" style="min-width:46px;background:linear-gradient(135deg,${g[0]},${g[1]})${st.bg===i?';outline:3px solid var(--pri2);outline-offset:2px':''}">&nbsp;</button>`).join('')}</div>`}
+        <button class="btn alt" data-wmpos="1">${t(st.wmTop ? 'wm_top' : 'wm_bottom')}</button>
+        <label>${t('cap_text_lbl')}</label>
         <textarea id="st-txt" rows="3">${st.text.replace(/</g,'&lt;')}</textarea>
 
         <div class="two">
           <div>
-            <label>🔠 Text size: <b id="sz-v">${st.fontSize}</b></label>
+            <label>${t('tsize_lbl')} <b id="sz-v">${st.fontSize}</b></label>
             <div class="range-row"><input id="st-sz" type="range" min="22" max="54" value="${st.fontSize}"></div>
           </div>
           <div>
-            <label>↕️ Position: <b id="py-v">${st.posY}%</b></label>
-            <div class="range-row"><input id="st-py" type="range" min="15" max="85" value="${st.posY}"></div>
+            <label>${t('pos_lbl')} <b id="py-v">${Math.round(st.posY)}%</b></label>
+            <div class="range-row"><input id="st-py" type="range" min="15" max="85" value="${Math.round(st.posY)}"></div>
           </div>
         </div>
 
-        <label>🌑 Darkness: <b id="dk-v">${st.darkness}%</b></label>
+        <label>${t('dark_lbl')} <b id="dk-v">${st.darkness}%</b></label>
         <div class="range-row"><input id="st-dk" type="range" min="0" max="75" value="${st.darkness}"></div>
 
-        <label>🕊️ নিচের ওয়াটারমার্ক / আইডির নাম:</label>
-        <input id="st-wm" value="${st.watermark.replace(/"/g,'&quot;')}" placeholder="যেমন: Who —^?">
+        <label>${t('wm_name_lbl')}</label>
+        <input id="st-wm" value="${st.watermark.replace(/"/g,'&quot;')}" placeholder="${attr(t('wm_ph'))}">
 
-        <button class="btn alt" data-gen="studio">🤖 এই ছবি দেখে AI ক্যাপশন বানাও</button>
-        <button class="btn alt" data-share="1">📤 Share image</button>
-        <button class="btn ok" id="dl-btn">📥 Save HD image</button>
+        <button class="btn alt" data-gen="studio">${t('ai_from_photo')}</button>
+        <div class="two">
+          <button class="btn alt" data-share="1">${t('share_img')}</button>
+          <button class="btn alt" data-wa="1">${t('share_wa')}</button>
+        </div>
+        <button class="btn ok" id="dl-btn">${t('save_hd')}</button>
       </div>
     `;
   }
 
+  // ---------- Tags tab ----------
   function renderTags() {
     return `
-      <div class="hint">#️⃣ TikTok ও Reels-এ ভিডিও ছাড়ার সময় নিচের হ্যাশট্যাগগুলো <b>📋 Copy</b> করে পেস্ট করুন।</div>
-      ${TAG_SETS.map(t => `
+      <div class="hint">${t('tags_hint')}</div>
+      ${TAG_SETS.map((x, i) => `
         <div class="card">
-          <h2>${t.title}</h2>
-          <div style="color:var(--pill);font-size:14px;line-height:1.7;margin-bottom:10px">${t.tags}</div>
-          <button class="btn alt" data-copy="${encodeURIComponent(t.tags)}">📋 Copy hashtags</button>
+          <h2>${t('tagset_' + (i + 1))}</h2>
+          <div dir="ltr" style="color:var(--pill);font-size:14px;line-height:1.7;margin-bottom:10px">${x.tags}</div>
+          <button class="btn alt" data-copy="${encodeURIComponent(x.tags)}">${t('copy_tags')}</button>
         </div>
       `).join('')}
     `;
   }
 
-  function renderAdd() {
+  // ---------- Me tab (own captions + settings) ----------
+  function renderMe() {
+    const k = window.WHOAI.get();
     return `
       <div class="card">
-        <h2>➕ Save your own caption</h2>
-        <div class="hint">📝 আপনার মাথায় আসা নতুন কোনো গভীর লাইন এখানে লিখে সেভ করে রাখুন, পরে যেকোনো সময় ব্যবহার করতে পারবেন।</div>
-        <label>✍️ ক্যাপশন লিখুন:</label>
-        <textarea id="new-cap" rows="4" placeholder="যেমন: কিছু মানুষ গল্পের মতো, পড়তে ভালো লাগে কিন্তু নিজের করা যায় না... 🥀"></textarea>
-        <button class="btn" id="save-cap">💾 Save caption</button>
+        <h2>${t('me_title')}</h2>
+        <div class="hint">${t('me_hint')}</div>
+        <label>${t('me_lbl')}</label>
+        <textarea id="new-cap" rows="4" placeholder="${attr(t('me_ph'))}"></textarea>
+        <button class="btn" id="save-cap">${t('me_save')}</button>
       </div>
       ${customCaps.length ? `
         <div class="card">
-          <h2>⭐ আপনার সেভ করা ক্যাপশন (${customCaps.length}টি)</h2>
+          <h2>${t('me_saved', {n: customCaps.length})}</h2>
           ${customCaps.map((c, i) => `
             <div class="cap">
               <div class="cap-txt" style="${fontCss(fi)}">${c.text.replace(/</g,'&lt;')}</div>
               <div class="cap-act">
-                <button class="mini" data-copy="${encodeURIComponent(c.text)}">📋 Copy</button>
-                <button class="mini primary" data-use="${encodeURIComponent(c.text)}">🎨 Use in photo</button>
+                <button class="mini" data-copy="${encodeURIComponent(c.text)}">${t('copy')}</button>
+                <button class="mini primary" data-use="${encodeURIComponent(c.text)}">${t('use_photo')}</button>
+                <button class="mini" data-sharetxt="${encodeURIComponent(c.text)}">${t('share')}</button>
                 <button class="mini" data-del="${i}" style="color:#f87171">🗑️</button>
               </div>
             </div>
@@ -709,16 +814,84 @@ ${useImg ? 'সংযুক্ত ছবিটি ভালো করে দে�
         </div>
       ` : ''}
       <div class="card">
-        <h2>💾 Backup &amp; accent</h2>
+        <h2>${t('set_title')}</h2>
+        <label>${t('set_lang')}</label>
+        <select id="lang-sel">${LANGS.map(([c, n]) => `<option value="${c}" ${c === lang ? 'selected' : ''}>${n}</option>`).join('')}</select>
+        <div class="hint" style="font-size:12px">${t('lib_note')}</div>
+        <label>${t('set_theme')}</label>
+        <div class="chips">${[['light','th_light'],['auto','th_auto'],['dark','th_dark']].map(([id, key]) => `<button class="${theme===id?'on':''}" data-th="${id}">${t(key)}</button>`).join('')}</div>
+        <label>${t('set_accent')}</label>
+        <div class="chips">${Object.keys(ACC).map(a => `<button data-acc="${a}" style="min-width:46px;background:linear-gradient(135deg,${ACC[a][0]},${ACC[a][1]})${acc===a?';outline:3px solid var(--ink);outline-offset:2px':''}">&nbsp;</button>`).join('')}</div>
+        <label>${t('set_ai')}</label>
+        <div class="hint">${k.key ? t('key_on', {p: t('prov_' + k.provider)}) : t('set_ai_none')}</div>
+        <button class="btn alt" data-gotoai="1">${t('set_ai_manage')}</button>
+      </div>
+      <div class="card">
+        <h2>${t('set_backup')}</h2>
         <div class="two">
-          <button class="btn alt" data-bk="1">⬇️ Export</button>
-          <label class="btn alt" style="cursor:pointer">⬆️ Import<input id="bk-file" class="fileinput" type="file" accept=".json,application/json"></label>
+          <button class="btn alt" data-bk="1">${t('export')}</button>
+          <label class="btn alt" style="cursor:pointer">${t('import')}<input id="bk-file" class="fileinput" type="file" accept=".json,application/json"></label>
         </div>
-        <label>🎨 Accent color:</label>
-        <div class="chips">${Object.keys(ACC).map(k => `<button data-acc="${k}" style="min-width:46px;background:linear-gradient(135deg,${ACC[k][0]},${ACC[k][1]})${acc===k?';outline:3px solid var(--ink);outline-offset:2px':''}">&nbsp;</button>`).join('')}</div>
+      </div>
+      <div class="card">
+        <h2>${t('set_about')}</h2>
+        <div class="hint">${t('about_text', {v: VERSION})}</div>
+        <button class="btn alt" data-guide="1">${t('set_guide')}</button>
       </div>
     `;
   }
+
+  // ---------- Welcome guide ----------
+  let obStep = 0;
+  function showOb(step) {
+    obStep = step || 0;
+    let el = $('ob');
+    if (!el) { el = document.createElement('div'); el.id = 'ob'; document.body.appendChild(el); }
+    renderOb();
+  }
+  function closeOb() { const el = $('ob'); if (el) el.remove(); store.set('who_ob', '1'); }
+  function renderOb() {
+    const el = $('ob'); if (!el) return;
+    const dots = [0, 1, 2, 3].map(i => `<i class="${i === obStep ? 'on' : ''}"></i>`).join('');
+    let body;
+    if (obStep === 0) {
+      body = `<div class="ob-ic">🌐</div><h2>${t('ob_lang_t')}</h2><div class="ob-lang">${LANGS.map(([c, n]) => `<button class="${c === lang ? 'on' : ''}" data-oblang="${c}">${n}</button>`).join('')}</div>`;
+    } else {
+      const d = [null, ['✍️ 🎨', 'ob1_t', 'ob1_d'], ['🤖 #️⃣', 'ob2_t', 'ob2_d'], ['🔑', 'ob3_t', 'ob3_d']][obStep];
+      body = `<div class="ob-ic">${d[0]}</div><h2>${t(d[1])}</h2><p>${t(d[2])}</p>`;
+    }
+    const last = obStep === 3;
+    el.innerHTML = `<div class="ob-in">${body}<div class="ob-dots">${dots}</div>` + (last
+      ? `<button class="btn" data-obkey="1">${t('ob_setkey')}</button><button class="btn alt" data-obstart="1">${t('ob_start')}</button>`
+      : `<button class="btn" data-obnext="1">${t('ob_next')}</button><button class="btn alt" data-obskip="1">${t('ob_skip')}</button>`) + `</div>`;
+  }
+
+  // ---------- Drag the caption text on the canvas ----------
+  let dragging = null;
+  const cvPoint = (e, cv) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100]; };
+  document.addEventListener('pointerdown', e => {
+    if (e.target.id !== 'cv' || !st.drag) return;
+    const cv = e.target, p = cvPoint(e, cv);
+    const W = (RATIOS[st.ratio] || RATIOS['9:16'])[0], k = W / 720;
+    const ax = st.posX != null ? st.posX : (st.align === 'left' ? 60 * k / W * 100 : st.align === 'right' ? 100 - 60 * k / W * 100 : 50);
+    dragging = { cv, dx: ax - p[0], dy: st.posY - p[1], id: e.pointerId };
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    e.preventDefault();
+  });
+  document.addEventListener('pointermove', e => {
+    if (!dragging || e.pointerId !== dragging.id) return;
+    const p = cvPoint(e, dragging.cv);
+    st.posX = Math.max(5, Math.min(95, p[0] + dragging.dx));
+    st.posY = Math.max(8, Math.min(92, p[1] + dragging.dy));
+    drawCanvas();
+    const s = $('st-py'), l = $('py-v');
+    if (s) s.value = Math.round(st.posY);
+    if (l) l.textContent = Math.round(st.posY) + '%';
+  });
+  const endDrag = e => { if (dragging && (!e || e.pointerId === dragging.id)) dragging = null; };
+  document.addEventListener('pointerup', endDrag);
+  document.addEventListener('pointercancel', endDrag);
+
 
   function drawCanvas() {
     const cv = $('cv');
@@ -758,7 +931,7 @@ ${useImg ? 'সংযুক্ত ছবিটি ভালো করে দে�
     ctx.fillStyle = st.color; ctx.strokeStyle = st.color;
     ctx.textAlign = st.align; ctx.textBaseline = 'middle';
     ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 3;
-    const x = st.align === 'left' ? 60 * k : st.align === 'right' ? W - 60 * k : W / 2;
+    const x = st.posX != null ? W * st.posX / 100 : (st.align === 'left' ? 60 * k : st.align === 'right' ? W - 60 * k : W / 2);
     const lines = (st.text || '').split('\n');
     const lh = fs * 1.55;
     const startY = (H * (st.posY / 100)) - ((lines.length - 1) * lh) / 2;
@@ -786,9 +959,17 @@ ${useImg ? 'সংযুক্ত ছবিটি ভালো করে দে�
       studio: renderStudio,
       ai: renderAI,
       tags: renderTags,
-      add: renderAdd
+      add: renderMe
     }[tab]();
     if (tab === 'studio') drawCanvas();
+  }
+
+  function runGen(mode) {
+    if (ai.mode !== 'caption' && mode === '1') { aiTextRun(); return; }
+    if (mode === 'studio') { tab = 'ai'; ai.topic = ai.topic || t('studio_topic'); }
+    aiRun({ n: 8, tone: TONE_EN[ai.tone], topic: ai.topic, img: mode !== '1' }).then(r => {
+      if (r) { ai.out = r.caps; ai.tags = r.tags; render(); window.scrollTo(0, 0); }
+    });
   }
 
   document.addEventListener('click', e => {
@@ -799,36 +980,50 @@ ${useImg ? 'সংযুক্ত ছবিটি ভালো করে দে�
     if (thBtn) {
       theme = thBtn.dataset.th;
       try { localStorage.setItem(KEY+'_th', theme); } catch(_){}
-      applyTheme(); return;
+      applyTheme(); if (tab === 'add') render(); return;
     }
     if (e.target.closest('[data-ftoggle]')) { showFonts = !showFonts; render(); return; }
     const fontBtn = e.target.closest('[data-font]');
     if (fontBtn) { fi = Number(fontBtn.dataset.font); render(); ensureFont(); return; }
 
     const keyOpenBtn = e.target.closest('[data-keyopen]');
-    if (keyOpenBtn) {
-      if (/Android/i.test(navigator.userAgent) && window.Capacitor) {
-        e.preventDefault();
-        const u = new URL(keyOpenBtn.getAttribute('href'));
-        location.href = 'intent://' + u.host + u.pathname + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(u.href) + ';end';
-      }
+    if (keyOpenBtn) { if (isNative() && capP() && capP().Browser) { e.preventDefault(); openUrl(keyOpenBtn.getAttribute('href')); } return; }
+    const klBtn = e.target.closest('[data-keylink]');
+    if (klBtn) {
+      const u = klBtn.dataset.keylink;
+      if (navigator.clipboard) navigator.clipboard.writeText(u).then(() => toast(t('t_link_copied'))).catch(() => fallbackCopy(u)); else fallbackCopy(u);
       return;
     }
+    // --- welcome guide ---
+    const obl = e.target.closest('[data-oblang]');
+    if (obl) { setLang(obl.dataset.oblang); renderOb(); render(); return; }
+    if (e.target.closest('[data-obnext]')) { obStep = Math.min(3, obStep + 1); renderOb(); return; }
+    if (e.target.closest('[data-obskip]') || e.target.closest('[data-obstart]')) { closeOb(); return; }
+    if (e.target.closest('[data-obkey]')) { closeOb(); tab = 'ai'; keyOpen = true; render(); window.scrollTo(0, 0); return; }
+    if (e.target.closest('[data-guide]')) { showOb(0); return; }
+    if (e.target.closest('[data-gotoai]')) { tab = 'ai'; kprov = window.WHOAI.get().provider; keyOpen = true; render(); window.scrollTo(0, 0); return; }
+    // --- studio extras ---
+    if (e.target.closest('[data-dragtoggle]')) { st.drag = !st.drag; render(); return; }
+    if (e.target.closest('[data-resetpos]')) { st.posX = null; st.posY = 48; render(); return; }
+    if (e.target.closest('[data-wa]')) { shareText2(st.text); return; }
+    const stBtn = e.target.closest('[data-sharetxt]');
+    if (stBtn) { shareText(decodeURIComponent(stBtn.dataset.sharetxt)); return; }
+    if (e.target.closest('[data-retry]')) { if (lastAct) lastAct(); return; }
     const kp = e.target.closest('[data-kprov]');
     if (kp) { const inp = $('key-input'); if (inp) keyDraft = inp.value; kprov = kp.dataset.kprov; render(); return; }
     if (e.target.closest('[data-keysave]')) {
       const inp = $('key-input'), v = ((inp ? inp.value : keyDraft) || '').trim();
-      if (v.length < 20) { toast('⚠️ সঠিক API key বসান'); return; }
-      window.WHOAI.set(kprov, v); keyDraft = ''; keyOpen = false; ai.err = ''; render(); toast('✅ Key সেভ হয়েছে, এবার AI ব্যবহার করুন'); return;
+      if (v.length < 20) { toast(t('t_key_short')); return; }
+      window.WHOAI.set(kprov, v); keyDraft = ''; keyOpen = false; ai.err = ''; render(); toast(t('t_key_saved')); return;
     }
     if (e.target.closest('[data-keyedit]')) { kprov = window.WHOAI.get().provider; keyOpen = true; render(); return; }
     if (e.target.closest('[data-keycancel]')) { keyOpen = false; keyDraft = ''; render(); return; }
-    if (e.target.closest('[data-keydel]')) { window.WHOAI.clear(); keyOpen = true; render(); toast('🗑️ Key মুছে ফেলা হয়েছে'); return; }
+    if (e.target.closest('[data-keydel]')) { window.WHOAI.clear(); keyOpen = true; render(); toast(t('t_key_del')); return; }
 
     const sw = (sel, fn) => { const b = e.target.closest(sel); if (b) { fn(b); return true; } return false; };
     if (sw('[data-ratio]', b => { st.ratio = b.dataset.ratio; render(); })) return;
     if (sw('[data-color]', b => { st.color = b.dataset.color; render(); })) return;
-    if (sw('[data-align]', b => { st.align = b.dataset.align; render(); })) return;
+    if (sw('[data-align]', b => { st.align = b.dataset.align; st.posX = null; render(); })) return;
     if (sw('[data-bg]', b => { st.bg = Number(b.dataset.bg); render(); })) return;
     if (sw('[data-wmpos]', () => { st.wmTop = !st.wmTop; render(); })) return;
     if (sw('[data-mode]', b => { ai.mode = b.dataset.mode; render(); })) return;
@@ -840,26 +1035,18 @@ ${useImg ? 'সংযুক্ত ছবিটি ভালো করে দে�
     if (toneBtn) { ai.tone = toneBtn.dataset.tone; render(); return; }
 
     const saveBtn = e.target.closest('[data-save]');
-    if (saveBtn) { aiCaps.unshift({cat:'AI ✨', text: ai.out[Number(saveBtn.dataset.save)], ai:true}); persistAi(); toast('⭐ সেভ হয়েছে (ক্যাপশন ট্যাবে AI ✨)'); return; }
+    if (saveBtn) { aiCaps.unshift({cat:'AI ✨', text: ai.out[Number(saveBtn.dataset.save)], ai:true}); persistAi(); toast(t('t_saved_ai')); return; }
 
     const genBtn = e.target.closest('[data-gen]');
-    if (genBtn) {
-      if (ai.mode !== 'caption' && genBtn.dataset.gen === '1') { aiTextRun(); return; }
-      const mode = genBtn.dataset.gen;
-      if (mode === 'studio') { tab = 'ai'; ai.topic = ai.topic || 'ছবির দৃশ্য অনুযায়ী'; }
-      aiRun({ n: 8, tone: ai.tone, topic: ai.topic, img: mode !== '1' }).then(r => {
-        if (r) { ai.out = r.caps; ai.tags = r.tags; render(); window.scrollTo(0,0); }
-      });
-      return;
-    }
+    if (genBtn) { const mode = genBtn.dataset.gen; lastAct = () => runGen(mode); runGen(mode); return; }
 
     const moreBtn = e.target.closest('[data-more]');
     if (moreBtn) {
       const real = !['সব ✨','আমার লেখা ⭐'].includes(cat);
-      aiRun({ n: 10, tone: ai.tone, topic: real ? cat.replace(/[^\u0980-\u09FF\s&]/g,'').trim() : 'গভীর নান্দনিক ভাবনা' }).then(r => {
-        if (!r) return;
-        r.caps.forEach(t => aiCaps.unshift({cat: real ? cat : 'AI ✨', text: t, ai: true}));
-        persistAi(); render(); toast('✅ ' + r.caps.length + 'টি নতুন ক্যাপশন যোগ হয়েছে');
+      aiRun({ n: 10, tone: TONE_EN[ai.tone], topic: real ? (CAT_EN[cat] || '') : 'deep aesthetic thoughts' }).then(r => {
+        if (!r) { if (ai.err && ai.errKind !== 'key') toast(ai.err); return; }
+        r.caps.forEach(x => aiCaps.unshift({cat: real ? cat : 'AI ✨', text: x, ai: true}));
+        persistAi(); render(); toast(t('t_new_caps',{n:r.caps.length}));
       });
       return;
     }
@@ -876,7 +1063,7 @@ ${useImg ? 'সংযুক্ত ছবিটি ভালো করে দে�
       tab = 'studio';
       render();
       window.scrollTo(0,0);
-      toast('🎨 ফটো স্টুডিওতে নেওয়া হয়েছে!');
+      toast(t('t_to_studio'));
       return;
     }
 
@@ -887,17 +1074,17 @@ ${useImg ? 'সংযুক্ত ছবিটি ভালো করে দে�
     if (delBtn) {
       customCaps.splice(Number(delBtn.dataset.del), 1);
       persist();
-      toast('🗑️ মুছে ফেলা হয়েছে');
+      toast(t('t_deleted'));
       render();
       return;
     }
 
     if (e.target.id === 'save-cap') {
       const val = ($('new-cap').value || '').trim();
-      if (!val) { toast('⚠️ আগে কিছু লিখুন!'); return; }
+      if (!val) { toast(t('t_write_first')); return; }
       customCaps.unshift({cat:'আমার লেখা ⭐', text: val, custom: true});
       persist();
-      toast('✅ ক্যাপশন সেভ হয়েছে!');
+      toast(t('t_cap_saved'));
       tab = 'caps'; cat = 'আমার লেখা ⭐';
       render();
       return;
@@ -931,16 +1118,17 @@ ${useImg ? 'সংযুক্ত ছবিটি ভালো করে দে�
 
   // Image pick
   document.addEventListener('change', e => {
+    if (e.target.id === 'lang-sel') { setLang(e.target.value); render(); return; }
     if (e.target.id === 'bk-file') { importBackup(e.target.files && e.target.files[0]); return; }
     if (e.target.id !== 'img-in' && e.target.id !== 'ai-img') return;
     const f = e.target.files && e.target.files[0];
     if (!f) return;
     pickedFile = f;
-    if (e.target.id === 'ai-img') { toast('🖼️ ছবি বাছা হয়েছে!'); render(); return; }
+    if (e.target.id === 'ai-img') { toast(t('t_img_picked')); render(); return; }
     const url = URL.createObjectURL(f);
     const img = new Image();
-    img.onload = () => { st.imgObj = img; drawCanvas(); toast('🖼️ ছবি যোগ হয়েছে!'); };
-    img.onerror = () => toast('⚠️ ছবিটি খোলা যায়নি');
+    img.onload = () => { st.imgObj = img; drawCanvas(); toast(t('t_img_added')); };
+    img.onerror = () => toast(t('t_img_fail'));
     img.src = url;
   });
 
@@ -949,20 +1137,21 @@ ${useImg ? 'সংযুক্ত ছবিটি ভালো করে দে�
     if (!cv) return;
     let dl = null;
     try { dl = window.claude ? await window.claude.use('downloads') : null; } catch(_) {}
-    if (!dl) { toast('⚠️ এখানে সেভ সাপোর্ট নেই — ছবিতে চেপে ধরে সেভ করুন'); return; }
+    if (!dl) { toast(t('t_save_unsupported')); return; }
     cv.toBlob(async blob => {
-      if (!blob) { toast('⚠️ ছবি তৈরি হয়নি'); return; }
+      if (!blob) { toast(t('t_img_make_fail')); return; }
       try {
         await dl.save({ filename: 'who-caption-' + Date.now() + '.png', data: blob });
-        toast('✅ ছবি সেভ হয়েছে!');
+        toast(t('t_img_saved'));
       } catch (err) {
-        if (!err || err.code !== 'declined') toast('⚠️ সেভ করা যায়নি');
+        if (!err || err.code !== 'declined') toast(t('t_save_fail'));
       }
     }, 'image/png');
   }
 
-  applyTheme(); applyAcc();
+  applyTheme(); applyAcc(); applyLang();
   render();
+  if (!store.get('who_ob')) showOb(0);
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => drawCanvas());
   if (document.fonts && document.fonts.load) {
     Promise.all([
